@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060913">
+  <meta name="description" content="Social Nexus — интерактивная образовательная презентация по социологии. Социальное взаимодействие, его формы, механизмы и теории.">
+  <meta name="author" content="Social Nexus">
+  <meta name="color-scheme" content="dark">
+
+  <title>Social Nexus — Социальное взаимодействие</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- GLOBAL BACKGROUND -->
+  <div class="ambient-background" aria-hidden="true">
+    <canvas id="network-canvas"></canvas>
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-orb orb-three"></div>
+    <div class="background-grid"></div>
+    <div class="background-noise"></div>
+  </div>
+
+  <!-- APPLICATION HEADER -->
+  <header class="app-header">
+    <button class="brand" type="button" data-action="home"
+            aria-label="На первый слайд">
+      <span class="brand-symbol" aria-hidden="true">◈</span>
+      <span class="brand-name">SOCIAL<span>NEXUS</span></span>
+      <span class="version">V1.0</span>
+    </button>
+
+    <div class="chapter-indicator">
+      <span class="status-dot"></span>
+      <span id="current-chapter">Введение</span>
+    </div>
+
+    <nav class="toolbar" aria-label="Управление презентацией">
+      <button type="button" data-action="menu"
+              aria-controls="navigation-panel"
+              aria-expanded="false" title="Оглавление">
+        <span aria-hidden="true">☷</span>
+        <span>Содержание</span>
+      </button>
+
+      <button type="button" data-action="sound"
+              aria-pressed="false" title="Звуковые эффекты">
+        <span aria-hidden="true">♫</span>
+        <span>Звук</span>
+      </button>
+
+      <button type="button" data-action="fullscreen"
+              title="Полноэкранный режим" aria-label="Полноэкранный режим">
+        <span aria-hidden="true">⛶</span>
+      </button>
+
+      <button type="button" data-action="help"
+              title="Справка по управлению" aria-label="Справка по управлению">?</button>
+    </nav>
+  </header>
+
+  <!-- PRESENTATION -->
+  <main class="reveal">
+    <div class="slides">
+
+      <!-- ==================================================
+           CHAPTER 01 — INTRODUCTION
+           ================================================== -->
+
+      <!-- SLIDE 01 -->
+      <section id="intro" data-chapter="Введение"
+               data-title="Социальное взаимодействие"
+               data-accent="indigo" class="hero-slide">
+
+        <div class="slide-shell hero-layout">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="status-dot"></span>
+              SOCIOLOGY / INTERACTIVE EXPERIENCE
+            </div>
+
+            <h1>
+              Социальное
+              <span class="gradient-text">взаимодействие</span>
+            </h1>
+
+            <p class="hero-description">
+              Как действия отдельных людей формируют
+              социальные связи, отношения, коллективы
+              и общество в целом.
+            </p>
+
+            <div class="tag-list">
+              <span>Социология</span>
+              <span>Социальные процессы</span>
+              <span>Общество</span>
+            </div>
+
+            <button class="primary-button" type="button"
+                    data-action="next">
+              Начать исследование <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="hero-visual">
+            <svg class="hero-network" viewBox="0 0 600 600"
+                 role="img" aria-labelledby="hero-network-title">
+              <title id="hero-network-title">
+                Сеть взаимосвязанных участников общества
+              </title>
+
+              <g class="network-rings" fill="none">
+                <circle cx="300" cy="300" r="110"/>
+                <circle cx="300" cy="300" r="185"/>
+                <circle cx="300" cy="300" r="255"/>
+              </g>
+
+              <g class="network-connections">
+                <path d="M300 300 L300 80 L490 190 L490 410 L300 520 L110 410 L110 190 Z"/>
+                <path d="M300 300 L490 190 M300 300 L490 410"/>
+                <path d="M300 300 L300 520 M300 300 L110 410"/>
+                <path d="M300 300 L110 190 M110 190 L490 410"/>
+                <path d="M490 190 L110 410 M300 80 L300 520"/>
+              </g>
+
+              <g class="network-nodes">
+                <circle cx="300" cy="80" r="22"/>
+                <circle cx="490" cy="190" r="22"/>
+                <circle cx="490" cy="410" r="22"/>
+                <circle cx="300" cy="520" r="22"/>
+                <circle cx="110" cy="410" r="22"/>
+                <circle cx="110" cy="190" r="22"/>
+              </g>
+
+              <circle class="network-core" cx="300" cy="300" r="76"/>
+              <text x="300" y="295" text-anchor="middle"
+                    class="network-core-label">СОЦИУМ</text>
+              <text x="300" y="320" text-anchor="middle"
+                    class="network-small-label">SOCIAL SYSTEM</text>
+            </svg>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Сегодня мы рассмотрим социальное взаимодействие
+          как один из фундаментальных процессов общественной
+          жизни. Выясним, почему общество невозможно
+          представить без взаимного влияния людей.
+
+          Начните с вопроса аудитории: чем отличается присутствие двух людей в одной комнате от их взаимодействия? Само соседство ещё не означает взаимной ориентации действий.
+        </aside>
+      </section>
+
+      <!-- SLIDE 02 -->
+      <section id="relevance" data-chapter="Введение"
+               data-title="Актуальность темы" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">01 / INTRODUCTION</div>
+          <h2>Почему эта тема <span class="gradient-text">важна?</span></h2>
+
+          <p class="slide-lead">
+            Человек существует не изолированно, а внутри
+            системы социальных связей.
+          </p>
+
+          <div class="card-grid grid-four">
+            <article class="glass-card">
+              <span class="card-index">01</span>
+              <h3>Личность</h3>
+              <p>Общение и совместная деятельность влияют
+                 на формирование личности, ценностей и поведения.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">02</span>
+              <h3>Образование</h3>
+              <p>Передача знаний требует взаимодействия
+                 между обучающимися и преподавателями.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">03</span>
+              <h3>Экономика</h3>
+              <p>Производство, обмен и профессиональная
+                 деятельность основаны на координации людей.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">04</span>
+              <h3>Общество</h3>
+              <p>Устойчивые взаимодействия формируют
+                 группы, организации и социальные институты.</p>
+            </article>
+          </div>
+
+          <div class="insight-panel">
+            <span class="insight-label">КЛЮЧЕВАЯ МЫСЛЬ</span>
+            <p>Изучая взаимодействие людей, мы изучаем
+               механизмы функционирования общества.</p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Актуальность темы заключается в том, что практически
+          каждая сфера общественной жизни связана с действиями
+          людей по отношению друг к другу.
+
+          На примере учебной группы покажите связь масштабов: разговор двух студентов помогает организовать работу команды, а правила университета задают условия этой работы.
+        </aside>
+      </section>
+
+      <!-- SLIDE 03 -->
+      <section id="objectives" data-chapter="Введение"
+               data-title="Цель и задачи" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">01 / LEARNING OBJECTIVES</div>
+          <h2>Цель и задачи <span class="gradient-text">исследования</span></h2>
+
+          <div class="feature-panel">
+            <span class="panel-label">ГЛАВНАЯ ЦЕЛЬ</span>
+            <h3>Понять сущность социального взаимодействия
+                и его значение для человека и общества.</h3>
+          </div>
+
+          <div class="card-grid grid-three">
+            <article class="glass-card">
+              <span class="card-index">01</span>
+              <h3>Определить</h3>
+              <p>Раскрыть основные понятия и признаки.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">02</span>
+              <h3>Исследовать</h3>
+              <p>Рассмотреть структуру и механизм взаимодействия.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">03</span>
+              <h3>Классифицировать</h3>
+              <p>Различать формы, процессы и уровни анализа.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">04</span>
+              <h3>Сравнить</h3>
+              <p>Проанализировать основные социологические теории.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">05</span>
+              <h3>Применить</h3>
+              <p>Разобрать реальные социальные ситуации.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">06</span>
+              <h3>Закрепить</h3>
+              <p>Проверить знания с помощью интерактивного теста.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Наша задача не ограничивается запоминанием определения.
+          Важно научиться распознавать социальное взаимодействие
+          в повседневной жизни и объяснять его механизмы.
+
+          К концу занятия слушатель должен уметь объяснить понятие своими словами, классифицировать конкретную ситуацию и сравнить её интерпретации в разных теориях.
+        </aside>
+      </section>
+
+      <!-- SLIDE 04 -->
+      <section id="definition" data-chapter="Введение"
+               data-title="Основное определение" data-accent="purple">
+
+        <div class="slide-shell">
+          <div class="eyebrow">01 / CORE DEFINITION</div>
+          <h2>Что такое <span class="gradient-text">социальное взаимодействие?</span></h2>
+
+          <div class="definition-panel">
+            <span class="panel-label">СОЦИОЛОГИЧЕСКОЕ ПОНЯТИЕ</span>
+            <p class="definition-text">
+              Социальное взаимодействие — процесс взаимно
+              ориентированных действий людей, социальных групп
+              и организаций, в ходе которого участники
+              оказывают влияние друг на друга.
+            </p>
+            <span class="term-label">Interaction / Интеракция</span>
+          </div>
+
+          <div class="interaction-diagram">
+            <div class="diagram-node">
+              <span class="node-symbol">A</span>
+              <strong>Субъект А</strong>
+              <small>Действие</small>
+            </div>
+
+            <div class="bidirectional-flow">
+              <span>Воздействие →</span>
+              <span>← Ответная реакция</span>
+            </div>
+
+            <div class="diagram-node">
+              <span class="node-symbol">B</span>
+              <strong>Субъект Б</strong>
+              <small>Ответное действие</small>
+            </div>
+          </div>
+
+          <div class="example-panel">
+            <strong>Пример:</strong>
+            студент задаёт вопрос, преподаватель отвечает,
+            студент уточняет полученную информацию.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Главный признак взаимодействия — взаимная ориентация
+          действий. Участники учитывают поведение друг друга.
+          Взаимодействие не обязательно предполагает согласие
+          или одинаковые интересы.
+
+          Ответная реакция может быть отложенной или невербальной. Взаимность не означает равенства власти, ресурсов или интенсивности влияния.
+        </aside>
+      </section>
+
+      <!-- ==================================================
+           CHAPTER 02 — FUNDAMENTALS
+           ================================================== -->
+
+      <!-- SLIDE 05 -->
+      <section id="features" data-chapter="Основы"
+               data-title="Основные признаки" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">02 / FUNDAMENTALS</div>
+          <h2>Признаки социального <span class="gradient-text">взаимодействия</span></h2>
+
+          <div class="card-grid grid-three">
+            <article class="glass-card">
+              <span class="card-index">01</span>
+              <h3>Субъектность</h3>
+              <p>Наличие двух или более взаимодействующих участников.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">02</span>
+              <h3>Взаимность</h3>
+              <p>Действия участников связаны и влияют друг на друга.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">03</span>
+              <h3>Ориентация</h3>
+              <p>Поведение строится с учётом действий других людей.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">04</span>
+              <h3>Социальный контекст</h3>
+              <p>Взаимодействие зависит от ситуации, культуры, норм и распределения власти.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">05</span>
+              <h3>Обратная связь</h3>
+              <p>Реакции участников влияют на дальнейшее поведение.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">06</span>
+              <h3>Последствия</h3>
+              <p>Взаимодействие может изменять отношения,
+                 знания и социальную среду.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Взаимодействие может быть кратковременным или
+          продолжительным, непосредственным или опосредованным.
+          Не все его последствия заранее осознаются участниками.
+
+          Разберите переписку: сообщение и последующий ответ демонстрируют взаимность даже при отсутствии физического контакта.
+        </aside>
+      </section>
+
+      <!-- SLIDE 06 -->
+      <section id="structure" data-chapter="Основы"
+               data-title="Структура взаимодействия" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">02 / STRUCTURAL MODEL</div>
+          <h2>Структура <span class="gradient-text">взаимодействия</span></h2>
+
+          <div class="structure-grid">
+            <article class="structure-item">
+              <span class="card-index">01</span>
+              <h3>Субъекты</h3>
+              <p>Люди, группы и организации.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">02</span>
+              <h3>Предмет</h3>
+              <p>То, по поводу чего происходит взаимодействие.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">03</span>
+              <h3>Мотивы</h3>
+              <p>Потребности и причины поведения.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">04</span>
+              <h3>Цели</h3>
+              <p>Результаты, к которым стремятся участники.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">05</span>
+              <h3>Средства</h3>
+              <p>Речь, жесты, технологии и ресурсы.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">06</span>
+              <h3>Действия</h3>
+              <p>Конкретное поведение участников.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">07</span>
+              <h3>Обратная связь</h3>
+              <p>Ответные реакции и изменение поведения.</p>
+            </article>
+
+            <article class="structure-item">
+              <span class="card-index">08</span>
+              <h3>Результат</h3>
+              <p>Преднамеренные и непреднамеренные последствия.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Это обобщённая аналитическая модель. Например,
+          при совместной разработке программы субъектами
+          являются разработчики, предметом — проект,
+          средствами — код и коммуникация, результатом —
+          программный продукт и приобретённый опыт.
+
+          Различайте мотив и цель: интерес к программированию может быть мотивом, а создание работающего приложения — целью. Результат может отличаться от цели.
+        </aside>
+      </section>
+
+      <!-- SLIDE 07 -->
+      <section id="mechanism" data-chapter="Основы"
+               data-title="Механизм взаимодействия" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">02 / INTERACTION MECHANISM</div>
+          <h2>Как работает <span class="gradient-text">взаимодействие?</span></h2>
+
+          <div class="process-flow">
+            <article class="flow-node">
+              <span>01</span>
+              <h3>Потребность</h3>
+              <p>Возникает мотив</p>
+            </article>
+
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <article class="flow-node">
+              <span>02</span>
+              <h3>Действие</h3>
+              <p>Обращение к другому</p>
+            </article>
+
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <article class="flow-node">
+              <span>03</span>
+              <h3>Восприятие</h3>
+              <p>Интерпретация действия</p>
+            </article>
+
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <article class="flow-node">
+              <span>04</span>
+              <h3>Реакция</h3>
+              <p>Ответное поведение</p>
+            </article>
+
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <article class="flow-node">
+              <span>05</span>
+              <h3>Результат</h3>
+              <p>Изменение ситуации</p>
+            </article>
+          </div>
+
+          <div class="feedback-loop">
+            <span aria-hidden="true">↶</span>
+            Обратная связь формирует следующий цикл взаимодействия
+          </div>
+
+          <div class="example-panel">
+            <strong>Пример:</strong> потребность в знаниях →
+            вопрос преподавателю → понимание вопроса →
+            объяснение → получение знаний.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Представленная схема является упрощённой моделью.
+          В реальной жизни взаимодействие часто происходит
+          одновременно, а не строго последовательно.
+
+          Обратная связь бывает неоднозначной: молчание собеседника можно истолковать по-разному. Уточняющий вопрос помогает проверить интерпретацию.
+        </aside>
+      </section>
+
+      <!-- SLIDE 08 -->
+      <section id="concepts" data-chapter="Основы"
+               data-title="Основные понятия" data-accent="purple">
+
+        <div class="slide-shell">
+          <div class="eyebrow">02 / CONCEPTUAL FRAMEWORK</div>
+          <h2>Четыре связанных <span class="gradient-text">понятия</span></h2>
+
+          <div class="concept-stack">
+            <article class="concept-row">
+              <span class="card-index">01</span>
+              <h3>Социальный контакт</h3>
+              <p>Установление связи между участниками.</p>
+              <span class="example-tag">Знакомство</span>
+            </article>
+
+            <article class="concept-row">
+              <span class="card-index">02</span>
+              <h3>Социальное действие</h3>
+              <p>Действие, ориентированное на поведение других.</p>
+              <span class="example-tag">Вопрос</span>
+            </article>
+
+            <article class="concept-row">
+              <span class="card-index">03</span>
+              <h3>Социальное взаимодействие</h3>
+              <p>Взаимная ориентация социальных действий.</p>
+              <span class="example-tag">Диалог</span>
+            </article>
+
+            <article class="concept-row">
+              <span class="card-index">04</span>
+              <h3>Социальные отношения</h3>
+              <p>Относительно устойчивые связи между участниками.</p>
+              <span class="example-tag">Дружба</span>
+            </article>
+          </div>
+
+          <div class="insight-panel">
+            Повторяющиеся взаимодействия могут формировать
+            устойчивые социальные отношения.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Эти понятия связаны, но не тождественны.
+          Единичный контакт не обязательно превращается
+          в устойчивое социальное отношение.
+
+          Социальное действие может быть ориентировано на ожидаемое поведение другого человека даже до получения ответа. Устойчивые отношения не являются обязательным итогом каждого контакта.
+        </aside>
+      </section>
+
+      <!-- SLIDE 09 -->
+      <section id="levels" data-chapter="Основы"
+               data-title="Уровни взаимодействия" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">02 / SOCIAL LEVELS EXPLORER</div>
+          <h2>Уровни <span class="gradient-text">социальной жизни</span></h2>
+
+          <div class="split-layout">
+            <div class="level-visual">
+              <button class="level-ring level-macro"
+                      type="button" data-level="macro"
+                      aria-pressed="false">
+                <span>МАКРО</span>
+              </button>
+
+              <button class="level-ring level-meso"
+                      type="button" data-level="meso"
+                      aria-pressed="false">
+                <span>МЕЗО</span>
+              </button>
+
+              <button class="level-ring level-micro"
+                      type="button" data-level="micro"
+                      aria-pressed="true">
+                <span>МИКРО</span>
+              </button>
+            </div>
+
+            <div class="level-details" aria-live="polite">
+              <article class="glass-card level-description"
+                       data-level-panel="micro">
+                <span class="panel-label">MICRO LEVEL</span>
+                <h3>Микроуровень</h3>
+                <p>Межличностные взаимодействия и повседневное общение.</p>
+                <strong>Пример: диалог двух студентов.</strong>
+              </article>
+
+              <article class="glass-card level-description"
+                       data-level-panel="meso">
+                <span class="panel-label">MESO LEVEL</span>
+                <h3>Мезоуровень</h3>
+                <p>Взаимодействие внутри групп и организаций,
+                   а также между ними.</p>
+                <strong>Пример: сотрудничество факультетов.</strong>
+              </article>
+
+              <article class="glass-card level-description"
+                       data-level-panel="macro">
+                <span class="panel-label">MACRO LEVEL</span>
+                <h3>Макроуровень</h3>
+                <p>Масштабные процессы, институты и общественные структуры.</p>
+                <strong>Пример: международное сотрудничество.</strong>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Микроуровень помогает изучать повседневное поведение.
+          Мезоуровень — коллективы и организации.
+          Макроуровень — общественные системы.
+          Эти уровни взаимосвязаны.
+
+          Одна ситуация допускает анализ на всех трёх уровнях: разговор студентов, организация учебной группы и система образования. Уровни — аналитические масштабы, а не отдельные миры.
+        </aside>
+      </section>
+
+      <!-- SLIDE 10 -->
+      <section id="forms" data-chapter="Основы"
+               data-title="Формы взаимодействия" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">02 / INTERACTION FORMS</div>
+          <h2>Формы <span class="gradient-text">взаимодействия</span></h2>
+
+          <div class="comparison-grid">
+            <article class="comparison-pair">
+              <span class="panel-label">ПО СПОСОБУ КОНТАКТА</span>
+              <div class="pair-content">
+                <div>
+                  <h3>Прямое</h3>
+                  <p>Непосредственный контакт участников.</p>
+                  <small>Личная беседа</small>
+                </div>
+                <span class="versus">VS</span>
+                <div>
+                  <h3>Косвенное</h3>
+                  <p>Через посредников или технические средства.</p>
+                  <small>Переписка</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="comparison-pair">
+              <span class="panel-label">ПО ХАРАКТЕРУ РЕГУЛИРОВАНИЯ</span>
+              <div class="pair-content">
+                <div>
+                  <h3>Формальное</h3>
+                  <p>Определяется официальными правилами.</p>
+                  <small>Экзамен</small>
+                </div>
+                <span class="versus">VS</span>
+                <div>
+                  <h3>Неформальное</h3>
+                  <p>Основывается на личных связях.</p>
+                  <small>Общение друзей</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="comparison-pair">
+              <span class="panel-label">ПО СРЕДСТВАМ КОММУНИКАЦИИ</span>
+              <div class="pair-content">
+                <div>
+                  <h3>Вербальное</h3>
+                  <p>Использование устной и письменной речи.</p>
+                  <small>Разговор</small>
+                </div>
+                <span class="versus">VS</span>
+                <div>
+                  <h3>Невербальное</h3>
+                  <p>Использование жестов, мимики и поз.</p>
+                  <small>Кивок головы</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Одно взаимодействие может одновременно относиться
+          к нескольким формам. Например, экзамен может быть
+          прямым, формальным и вербальным.
+
+          Видеозвонок опосредован техникой, но может быть синхронным. Переписка тоже вербальна, поскольку использует язык. Разные основания классификации не исключают друг друга.
+        </aside>
+      </section>
+
+      <!-- ==================================================
+           CHAPTER 03 — INTERACTION TYPES
+           ================================================== -->
+
+      <!-- SLIDE 11 -->
+      <section id="cooperation" data-chapter="Виды взаимодействия"
+               data-title="Сотрудничество" data-accent="green">
+
+        <div class="slide-shell">
+          <div class="eyebrow">03 / COOPERATION</div>
+          <h2>Сотрудничество <span class="gradient-text">и кооперация</span></h2>
+
+          <div class="definition-panel">
+            <p class="definition-text">
+              Сотрудничество — согласованная деятельность
+              участников, направленная на достижение общей цели.
+            </p>
+          </div>
+
+          <div class="split-layout">
+            <article class="glass-card">
+              <h3>Основные условия</h3>
+              <ul class="feature-list">
+                <li>Общая или совместимая цель</li>
+                <li>Координация действий</li>
+                <li>Распределение обязанностей</li>
+                <li>Обмен информацией</li>
+                <li>Взаимная ответственность</li>
+              </ul>
+            </article>
+
+            <article class="glass-card">
+              <span class="panel-label">ПРАКТИЧЕСКИЙ ПРИМЕР</span>
+              <h3>Командная разработка</h3>
+
+              <div class="team-visual">
+                <span>Frontend</span>
+                <span>Backend</span>
+                <span>Design</span>
+                <span>Testing</span>
+              </div>
+
+              <div class="team-result">Общий программный продукт</div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Сотрудничество позволяет объединять ресурсы и знания.
+          При этом участники не обязательно имеют одинаковые
+          личные мотивы: достаточно совместимости их целей.
+
+          В командном проекте важны согласованные интерфейсы, сроки и ответственность. Сотрудничество возможно и при разных личных мотивах.
+        </aside>
+      </section>
+
+      <!-- SLIDE 12 -->
+      <section id="competition" data-chapter="Виды взаимодействия"
+               data-title="Конкуренция" data-accent="amber">
+
+        <div class="slide-shell">
+          <div class="eyebrow">03 / COMPETITION</div>
+          <h2>Конкуренция <span class="gradient-text">и соперничество</span></h2>
+
+          <div class="definition-panel">
+            <p class="definition-text">
+              Конкуренция — соперничество участников
+              за ограниченные ресурсы, возможности,
+              позиции или общественное признание.
+            </p>
+          </div>
+
+          <div class="card-grid grid-two">
+            <article class="glass-card positive-card">
+              <h3>Возможные преимущества</h3>
+              <ul class="feature-list">
+                <li>Стимулирование развития</li>
+                <li>Повышение качества работы</li>
+                <li>Поиск новых решений</li>
+                <li>Мотивация к достижениям</li>
+              </ul>
+            </article>
+
+            <article class="glass-card warning-card">
+              <h3>Возможные риски</h3>
+              <ul class="feature-list">
+                <li>Рост напряжённости</li>
+                <li>Неравенство возможностей</li>
+                <li>Недобросовестное поведение</li>
+                <li>Ослабление сотрудничества</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="example-panel">
+            <strong>Пример:</strong> несколько студентов
+            претендуют на одну именную стипендию.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Конкуренция не обязательно означает конфликт.
+          Она может происходить в рамках согласованных правил.
+          Её последствия зависят от условий и поведения участников.
+
+          Команды могут сотрудничать внутри себя и конкурировать между собой. Соперничество не обязательно сопровождается прямым противодействием.
+        </aside>
+      </section>
+
+      <!-- SLIDE 13 -->
+      <section id="conflict" data-chapter="Виды взаимодействия"
+               data-title="Социальный конфликт" data-accent="rose">
+
+        <div class="slide-shell">
+          <div class="eyebrow">03 / SOCIAL CONFLICT</div>
+          <h2>Социальный <span class="gradient-text">конфликт</span></h2>
+
+          <div class="definition-panel">
+            <p class="definition-text">
+              Социальный конфликт — форма взаимодействия,
+              связанная с противодействием участников
+              вследствие несовместимых интересов,
+              целей, ценностей или требований.
+            </p>
+          </div>
+
+          <div class="card-grid grid-three">
+            <article class="glass-card">
+              <h3>Причины</h3>
+              <p>Различие интересов, недостаток ресурсов,
+                 несправедливость и недопонимание.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Проявления</h3>
+              <p>Разногласия, споры, противостояние
+                 и нарушение согласованности действий.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Урегулирование</h3>
+              <p>Диалог, переговоры, посредничество,
+                 поиск взаимоприемлемого решения.</p>
+            </article>
+          </div>
+
+          <div class="insight-panel">
+            Конфликт может разрушать социальные связи,
+            но конструктивное разрешение разногласий
+            способно улучшать отношения.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Конфликт не всегда имеет исключительно негативное
+          значение. Он может выявить существующие проблемы
+          и стать причиной необходимых социальных изменений.
+
+          Предложите различать предмет спора и интересы участников. Например, спор о сроках может отражать разные потребности в качестве работы и времени.
+        </aside>
+      </section>
+
+      <!-- SLIDE 14 -->
+      <section id="compromise" data-chapter="Виды взаимодействия"
+               data-title="Компромисс" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">03 / COMPROMISE</div>
+          <h2>Компромисс <span class="gradient-text">и согласование</span></h2>
+
+          <div class="definition-panel">
+            <p class="definition-text">
+              Компромисс — способ достижения соглашения,
+              при котором стороны делают взаимные уступки.
+            </p>
+          </div>
+
+          <div class="compromise-visual">
+            <article class="glass-card">
+              <span class="panel-label">УЧАСТНИК А</span>
+              <h3>Пятница</h3>
+              <p>Предлагает завершить проект раньше.</p>
+            </article>
+
+            <div class="agreement-node">
+              <span>↔</span>
+              <h3>Суббота</h3>
+              <p>Общее решение</p>
+            </div>
+
+            <article class="glass-card">
+              <span class="panel-label">УЧАСТНИК Б</span>
+              <h3>Воскресенье</h3>
+              <p>Предлагает дополнительное время.</p>
+            </article>
+          </div>
+
+          <div class="example-panel">
+            Обе стороны учитывают интересы друг друга,
+            изменяя первоначальные требования.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Компромисс является одним из способов урегулирования
+          разногласий. Он отличается от полного согласия:
+          стороны могут сохранить разные предпочтения.
+
+          Компромисс не всегда является лучшим решением: иногда можно найти вариант, удовлетворяющий интересы обеих сторон без уступок. Соглашение должно быть добровольным.
+        </aside>
+      </section>
+
+      <!-- SLIDE 15 -->
+      <section id="adaptation" data-chapter="Виды взаимодействия"
+               data-title="Социальная адаптация" data-accent="teal">
+
+        <div class="slide-shell">
+          <div class="eyebrow">03 / SOCIAL ADAPTATION</div>
+          <h2>Социальная <span class="gradient-text">адаптация</span></h2>
+
+          <div class="definition-panel">
+            <p class="definition-text">
+              Социальная адаптация — процесс приспособления
+              человека или группы к условиям социальной среды,
+              её требованиям, нормам и ожиданиям.
+            </p>
+          </div>
+
+          <div class="card-grid grid-four">
+            <article class="glass-card">
+              <span class="card-index">01</span>
+              <h3>Знакомство</h3>
+              <p>Изучение новой среды.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">02</span>
+              <h3>Понимание</h3>
+              <p>Освоение правил и ожиданий.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">03</span>
+              <h3>Включение</h3>
+              <p>Участие в деятельности коллектива.</p>
+            </article>
+
+            <article class="glass-card">
+              <span class="card-index">04</span>
+              <h3>Освоение</h3>
+              <p>Формирование устойчивых социальных связей.</p>
+            </article>
+          </div>
+
+          <div class="example-panel">
+            <strong>Пример:</strong> первокурсник знакомится
+            с одногруппниками и осваивает университетские правила.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Адаптация тесно связана с взаимодействием,
+          хотя является более широким социальным процессом.
+          Её этапы не всегда имеют строгую последовательность.
+
+          Освоение новой среды не означает безусловного подчинения всем её требованиям. Участник также может влиять на нормы и практики коллектива.
+        </aside>
+      </section>
+
+      <!-- SLIDE 16 -->
+      <section id="types-comparison" data-chapter="Виды взаимодействия"
+               data-title="Сравнение социальных процессов" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">03 / COMPARATIVE ANALYSIS</div>
+          <h2>Сравнение социальных <span class="gradient-text">процессов</span></h2>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Процесс</th>
+                  <th scope="col">Характер</th>
+                  <th scope="col">Основная направленность</th>
+                  <th scope="col">Пример</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Сотрудничество</td>
+                  <td><span class="type-tag positive">Совместный</span></td>
+                  <td>Общая цель</td>
+                  <td>Командный проект</td>
+                </tr>
+                <tr>
+                  <td>Конкуренция</td>
+                  <td><span class="type-tag warning">Соперничество</span></td>
+                  <td>Получение ресурса</td>
+                  <td>Олимпиада</td>
+                </tr>
+                <tr>
+                  <td>Конфликт</td>
+                  <td><span class="type-tag danger">Противодействие</span></td>
+                  <td>Отстаивание интересов</td>
+                  <td>Спор о решении</td>
+                </tr>
+                <tr>
+                  <td>Компромисс</td>
+                  <td><span class="type-tag neutral">Согласование</span></td>
+                  <td>Достижение соглашения</td>
+                  <td>Переговоры</td>
+                </tr>
+                <tr>
+                  <td>Адаптация</td>
+                  <td><span class="type-tag neutral">Приспособление</span></td>
+                  <td>Освоение среды</td>
+                  <td>Новый коллектив</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="insight-panel">
+            В реальных ситуациях различные социальные
+            процессы могут сочетаться и переходить друг в друга.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Сотрудничество, конкуренция и конфликт —
+          распространённые формы взаимодействия.
+          Компромисс является способом согласования интересов,
+          а адаптация — процессом освоения социальной среды.
+
+          Таблица представляет учебное сопоставление, а не единственную общепринятую классификацию. Компромисс и адаптация имеют иной аналитический статус, чем сотрудничество, конкуренция и конфликт.
+        </aside>
+      </section>
+
+      <!-- ==================================================
+           CHAPTER 04 — SOCIOLOGICAL THEORIES
+           ================================================== -->
+
+      <!-- SLIDE 17 -->
+      <section id="weber" data-chapter="Социологические теории"
+               data-title="Макс Вебер" data-accent="purple">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / SOCIOLOGICAL THEORIES</div>
+
+          <div class="theorist-layout">
+            <div class="theorist-identity">
+              <div class="monogram" aria-hidden="true">MW</div>
+              <span class="theorist-years">1864 — 1920</span>
+              <span class="theorist-country">Германия</span>
+            </div>
+
+            <div class="theorist-content">
+              <span class="panel-label">01 / SOCIAL ACTION</span>
+              <h2>Макс <span class="gradient-text">Вебер</span></h2>
+              <h3>Теория социального действия</h3>
+
+              <p class="slide-lead">
+                Действие является социальным, когда человек
+                связывает с ним субъективный смысл и ориентирует
+                его на поведение других людей.
+              </p>
+
+              <div class="glass-card">
+                <h3>Основная идея</h3>
+                <p>Для понимания общества необходимо исследовать
+                   смысл, который люди придают своим действиям.</p>
+              </div>
+
+              <div class="example-panel">
+                Студент поднимает руку, ожидая,
+                что преподаватель предоставит ему слово.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Макс Вебер является одним из основателей понимающей
+          социологии. Он подчёркивал необходимость объяснять
+          социальное поведение через субъективные смыслы.
+
+          В понимающей социологии субъективный смысл важен для объяснения действия. Социальная ориентированность не требует обязательного физического присутствия другого человека.
+        </aside>
+      </section>
+
+      <!-- SLIDE 18 -->
+      <section id="weber-actions" data-chapter="Социологические теории"
+               data-title="Типы социального действия" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / WEBER'S TYPOLOGY</div>
+          <h2>Четыре типа <span class="gradient-text">социального действия</span></h2>
+
+          <div class="card-grid grid-two">
+            <article class="glass-card action-card">
+              <span class="card-index">01</span>
+              <h3>Целерациональное</h3>
+              <p>Выбор средств на основе расчёта
+                 для достижения определённой цели.</p>
+              <div class="example-tag">
+                Подготовка ответа с учётом требований преподавателя
+              </div>
+            </article>
+
+            <article class="glass-card action-card">
+              <span class="card-index">02</span>
+              <h3>Ценностно-рациональное</h3>
+              <p>Действие на основе убеждения
+                 в самостоятельной ценности поступка.</p>
+              <div class="example-tag">
+                Помощь другому из чувства долга
+              </div>
+            </article>
+
+            <article class="glass-card action-card">
+              <span class="card-index">03</span>
+              <h3>Аффективное</h3>
+              <p>Действие, определяемое эмоциональным состоянием.</p>
+              <div class="example-tag">
+                Радостное поздравление друга с успехом
+              </div>
+            </article>
+
+            <article class="glass-card action-card">
+              <span class="card-index">04</span>
+              <h3>Традиционное</h3>
+              <p>Действие, основанное на привычках и обычаях.</p>
+              <div class="example-tag">
+                Привычное приветствие при встрече
+              </div>
+            </article>
+          </div>
+
+          <div class="insight-panel">
+            Типы Вебера — аналитические модели.
+            Реальное поведение может сочетать несколько мотивов.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Вебер выделял четыре идеальных типа действия.
+          Их следует понимать как инструменты анализа,
+          а не как жёсткое разделение всех человеческих поступков.
+
+          Попросите аудиторию сравнить одинаковый поступок при разных мотивах: помощь ради ответной услуги, из убеждения, из сочувствия или по привычке.
+        </aside>
+      </section>
+
+      <!-- SLIDE 19 -->
+      <section id="mead" data-chapter="Социологические теории"
+               data-title="Джордж Герберт Мид" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / SYMBOLIC INTERACTION</div>
+
+          <div class="theorist-layout">
+            <div class="theorist-identity">
+              <div class="monogram" aria-hidden="true">GM</div>
+              <span class="theorist-years">1863 — 1931</span>
+              <span class="theorist-country">США</span>
+            </div>
+
+            <div class="theorist-content">
+              <span class="panel-label">02 / SYMBOLIC INTERACTIONISM</span>
+              <h2>Джордж Герберт <span class="gradient-text">Мид</span></h2>
+              <h3>Основы символического интеракционизма</h3>
+
+              <p class="slide-lead">
+                Личность и социальные значения формируются
+                в процессе взаимодействия посредством
+                языка, жестов и значимых символов.
+              </p>
+
+              <div class="symbol-flow">
+                <span>Символ</span>
+                <span aria-hidden="true">→</span>
+                <span>Значение</span>
+                <span aria-hidden="true">→</span>
+                <span>Интерпретация</span>
+                <span aria-hidden="true">→</span>
+                <span>Действие</span>
+              </div>
+
+              <div class="example-panel">
+                Поднятая рука в аудитории означает
+                желание ответить или задать вопрос.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Мид заложил основы символического интеракционизма.
+          Сам термин позднее ввёл Герберт Блумер.
+          Значение символов формируется в социальной среде
+          и может изменяться в процессе интерпретации.
+
+          Принятие роли другого помогает человеку учитывать возможные реакции окружающих. Мид связывал формирование самости с социальным процессом.
+        </aside>
+      </section>
+
+      <!-- SLIDE 20 -->
+      <section id="homans" data-chapter="Социологические теории"
+               data-title="Джордж Хоманс" data-accent="green">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / SOCIAL EXCHANGE</div>
+
+          <div class="theorist-layout">
+            <div class="theorist-identity">
+              <div class="monogram" aria-hidden="true">GH</div>
+              <span class="theorist-years">1910 — 1989</span>
+              <span class="theorist-country">США</span>
+            </div>
+
+            <div class="theorist-content">
+              <span class="panel-label">03 / EXCHANGE THEORY</span>
+              <h2>Джордж <span class="gradient-text">Хоманс</span></h2>
+              <h3>Теория социального обмена</h3>
+
+              <p class="slide-lead">
+                Социальное поведение рассматривается через
+                обмен действиями, вознаграждениями и затратами.
+                Полученные последствия влияют на вероятность
+                повторения поведения.
+              </p>
+
+              <div class="card-grid grid-two">
+                <article class="glass-card">
+                  <h3>Вознаграждения</h3>
+                  <p>Поддержка, знания, признание, помощь.</p>
+                </article>
+
+                <article class="glass-card">
+                  <h3>Затраты</h3>
+                  <p>Время, усилия и использованные ресурсы.</p>
+                </article>
+              </div>
+
+              <div class="example-panel">
+                Студенты помогают друг другу в обучении,
+                обмениваясь знаниями и поддержкой.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Хоманс исследовал элементарное социальное поведение.
+          Вознаграждение не обязательно является материальным.
+          Теория не утверждает, что все люди сознательно
+          рассчитывают выгоду каждого поступка.
+
+          Обмен может включать нематериальные вознаграждения. Последствия поведения помогают объяснять его повторение, но эта перспектива не исчерпывает все причины взаимодействия.
+        </aside>
+      </section>
+
+      <!-- SLIDE 21 -->
+      <section id="goffman" data-chapter="Социологические теории"
+               data-title="Эрвинг Гофман" data-accent="purple">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / DRAMATURGICAL APPROACH</div>
+
+          <div class="theorist-layout">
+            <div class="theorist-identity">
+              <div class="monogram" aria-hidden="true">EG</div>
+              <span class="theorist-years">1922 — 1982</span>
+              <span class="theorist-country">Канада / США</span>
+            </div>
+
+            <div class="theorist-content">
+              <span class="panel-label">04 / DRAMATURGY</span>
+              <h2>Эрвинг <span class="gradient-text">Гофман</span></h2>
+              <h3>Драматургический подход</h3>
+
+              <p class="slide-lead">
+                Повседневное взаимодействие можно анализировать
+                с помощью театральной метафоры: люди представляют
+                себя окружающим и управляют впечатлениями.
+              </p>
+
+              <div class="card-grid grid-two">
+                <article class="glass-card">
+                  <h3>Передний план</h3>
+                  <p>Поведение перед аудиторией,
+                     соответствующее ситуации и ожиданиям.</p>
+                </article>
+
+                <article class="glass-card">
+                  <h3>Задний план</h3>
+                  <p>Пространство подготовки,
+                     где требования публичного представления ослабевают.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Например, студент может вести себя более официально
+          во время защиты проекта, чем при обсуждении проекта
+          с друзьями. Это не обязательно обман, а адаптация
+          самопрезентации к социальному контексту.
+
+          Передний и задний планы зависят от конкретной аудитории и ситуации. Задний план не обязательно является единственным подлинным выражением личности.
+        </aside>
+      </section>
+
+      <!-- SLIDE 22 -->
+      <section id="sorokin" data-chapter="Социологические теории"
+               data-title="Питирим Сорокин" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / SOCIOCULTURAL INTERACTION</div>
+
+          <div class="theorist-layout">
+            <div class="theorist-identity">
+              <div class="monogram" aria-hidden="true">PS</div>
+              <span class="theorist-years">1889 — 1968</span>
+              <span class="theorist-country">Россия / США</span>
+            </div>
+
+            <div class="theorist-content">
+              <span class="panel-label">05 / SOCIAL SYSTEM</span>
+              <h2>Питирим <span class="gradient-text">Сорокин</span></h2>
+              <h3>Социокультурное взаимодействие</h3>
+
+              <p class="slide-lead">
+                Взаимодействие людей составляет основу
+                социокультурных явлений и связывает личность,
+                общество и культуру.
+              </p>
+
+              <div class="social-triad">
+                <article class="glass-card">
+                  <h3>Личность</h3>
+                  <p>Участник взаимодействия</p>
+                </article>
+
+                <article class="glass-card">
+                  <h3>Общество</h3>
+                  <p>Система взаимодействующих людей</p>
+                </article>
+
+                <article class="glass-card">
+                  <h3>Культура</h3>
+                  <p>Значения, ценности и нормы</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Сорокин рассматривал личность, общество и культуру
+          как взаимосвязанные компоненты социокультурной
+          реальности. Они не существуют независимо друг от друга.
+
+          Социокультурная перспектива связывает участников, значения и нормы, а также средства, через которые значения выражаются и передаются.
+        </aside>
+      </section>
+
+      <!-- SLIDE 23 -->
+      <section id="theory-explorer" data-chapter="Социологические теории"
+               data-title="Сравнение теорий" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">04 / THEORY EXPLORER</div>
+          <h2>Пять взглядов на <span class="gradient-text">взаимодействие</span></h2>
+
+          <div class="interactive-tabs" role="group"
+               aria-label="Выбор социологической теории">
+            <button type="button" data-theory="weber"
+                    aria-pressed="true">Вебер</button>
+            <button type="button" data-theory="mead"
+                    aria-pressed="false">Мид</button>
+            <button type="button" data-theory="homans"
+                    aria-pressed="false">Хоманс</button>
+            <button type="button" data-theory="goffman"
+                    aria-pressed="false">Гофман</button>
+            <button type="button" data-theory="sorokin"
+                    aria-pressed="false">Сорокин</button>
+          </div>
+
+          <div class="scenario-banner">
+            <span class="panel-label">ОБЩАЯ СИТУАЦИЯ</span>
+            <h3>Студенты совместно готовят учебный проект.</h3>
+          </div>
+
+          <div id="theory-output" class="theory-output glass-card"
+               aria-live="polite">
+            <span id="theory-name" class="panel-label">МАКС ВЕБЕР</span>
+            <h3 id="theory-heading">Смысл и мотивы действий</h3>
+            <p id="theory-description">
+              Каждый студент действует с определённым смыслом:
+              стремится получить знания, хорошую оценку
+              или выполнить обязательства перед командой.
+            </p>
+            <div id="theory-keyword" class="example-tag">
+              Субъективный смысл
+            </div>
+          </div>
+
+          <div class="insight-panel">
+            Разные теории раскрывают различные стороны
+            одного и того же социального явления.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Вебер исследует смысл действия, Мид — символы
+          и значения, Хоманс — обмен, Гофман — самопрезентацию,
+          Сорокин — социокультурную систему.
+          Предложите аудитории сравнить объяснения.
+
+          Сравните не только ответы, но и вопросы каждой теории: мотивы, значения, последствия обмена, управление впечатлениями и социокультурный контекст.
+        </aside>
+      </section>
+
+      <!-- ==================================================
+           CHAPTER 05 — SOCIETY
+           ================================================== -->
+
+      <!-- SLIDE 24 -->
+      <section id="functions" data-chapter="Общество"
+               data-title="Функции взаимодействия" data-accent="teal">
+
+        <div class="slide-shell">
+          <div class="eyebrow">05 / SOCIAL FUNCTIONS</div>
+          <h2>Функции <span class="gradient-text">взаимодействия</span></h2>
+
+          <div class="card-grid grid-four">
+            <article class="glass-card">
+              <h3>Коммуникативная</h3>
+              <p>Обмен информацией и смыслами.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Интегративная</h3>
+              <p>Объединение людей и формирование общностей.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Регулятивная</h3>
+              <p>Поддержание и изменение правил поведения.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Социализирующая</h3>
+              <p>Освоение социальных норм, ролей и ценностей.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Координационная</h3>
+              <p>Согласование совместной деятельности.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Культурная</h3>
+              <p>Передача знаний, традиций и опыта.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Эмоциональная</h3>
+              <p>Выражение чувств и социальная поддержка.</p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Преобразующая</h3>
+              <p>Изменение социальных отношений и практик.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Перечисленные функции представляют обобщение
+          различных последствий взаимодействия.
+          Не каждое взаимодействие выполняет все функции
+          или приводит к положительным результатам.
+
+          Функции являются возможными последствиями взаимодействия, а не гарантированными результатами. Один процесс может одновременно выполнять несколько функций.
+        </aside>
+      </section>
+
+      <!-- SLIDE 25 -->
+      <section id="norms" data-chapter="Общество"
+               data-title="Социальные нормы" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">05 / SOCIAL REGULATION</div>
+          <h2>Нормы, ценности <span class="gradient-text">и санкции</span></h2>
+
+          <div class="card-grid grid-three">
+            <article class="glass-card">
+              <span class="panel-label">VALUES</span>
+              <h3>Социальные ценности</h3>
+              <p>Представления о значимом,
+                 желательном и важном для общества.</p>
+              <div class="example-tag">Справедливость</div>
+            </article>
+
+            <article class="glass-card">
+              <span class="panel-label">NORMS</span>
+              <h3>Социальные нормы</h3>
+              <p>Правила и ожидания, регулирующие
+                 поведение участников общества.</p>
+              <div class="example-tag">Академическая честность</div>
+            </article>
+
+            <article class="glass-card">
+              <span class="panel-label">SANCTIONS</span>
+              <h3>Социальные санкции</h3>
+              <p>Реакции общества на соблюдение
+                 или нарушение социальных норм.</p>
+              <div class="example-tag">Одобрение или замечание</div>
+            </article>
+          </div>
+
+          <div class="process-flow compact-flow">
+            <div class="flow-node">Ценности</div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node">Нормы</div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node">Поведение</div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node">Социальная реакция</div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Социальные нормы делают поведение более предсказуемым.
+          Санкции могут быть положительными и отрицательными,
+          формальными и неформальными.
+
+          Формальные нормы закрепляются официальными правилами, неформальные поддерживаются обычаями и ожиданиями. Санкции могут быть положительными и отрицательными.
+        </aside>
+      </section>
+
+      <!-- SLIDE 26 -->
+      <section id="roles" data-chapter="Общество"
+               data-title="Статусы и роли" data-accent="purple">
+
+        <div class="slide-shell">
+          <div class="eyebrow">05 / STATUS AND ROLE</div>
+          <h2>Социальные статусы <span class="gradient-text">и роли</span></h2>
+
+          <div class="card-grid grid-two">
+            <article class="glass-card">
+              <span class="panel-label">SOCIAL STATUS</span>
+              <h3>Социальный статус</h3>
+              <p>Положение человека в социальной структуре,
+                 связанное с определёнными правами,
+                 обязанностями и ожиданиями.</p>
+              <div class="example-tag">Студент</div>
+            </article>
+
+            <article class="glass-card">
+              <span class="panel-label">SOCIAL ROLE</span>
+              <h3>Социальная роль</h3>
+              <p>Ожидаемая модель поведения человека,
+                 занимающего определённый социальный статус.</p>
+              <div class="example-tag">Учиться и выполнять задания</div>
+            </article>
+          </div>
+
+          <div class="role-network">
+            <span class="role-node">Студент</span>
+            <span class="role-node">Друг</span>
+            <span class="role-center">Личность</span>
+            <span class="role-node">Член семьи</span>
+            <span class="role-node">Разработчик</span>
+          </div>
+
+          <div class="insight-panel">
+            Один человек занимает несколько социальных
+            статусов и выполняет различные социальные роли.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Статус отвечает на вопрос, какое положение занимает
+          человек, а роль — какое поведение от него ожидается.
+          Несовместимые требования разных ролей могут
+          приводить к ролевому конфликту.
+
+          Статус обозначает позицию в социальной структуре, роль — связанные с ней ожидания поведения. Несовместимые ожидания разных ролей могут создавать ролевой конфликт.
+        </aside>
+      </section>
+
+      <!-- SLIDE 27 -->
+      <section id="digital-society" data-chapter="Общество"
+               data-title="Цифровое общество" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">05 / DIGITAL SOCIETY</div>
+          <h2>Взаимодействие в <span class="gradient-text">цифровую эпоху</span></h2>
+
+          <p class="slide-lead">
+            Цифровые технологии изменяют способы,
+            скорость и пространственные границы коммуникации.
+          </p>
+
+          <div class="tag-list">
+            <span>Социальные сети</span>
+            <span>Мессенджеры</span>
+            <span>Онлайн-образование</span>
+            <span>GitHub</span>
+            <span>Видеоконференции</span>
+          </div>
+
+          <div class="card-grid grid-two">
+            <article class="glass-card positive-card">
+              <h3>Возможности</h3>
+              <ul class="feature-list">
+                <li>Коммуникация на расстоянии</li>
+                <li>Быстрый обмен знаниями</li>
+                <li>Доступ к образовательным ресурсам</li>
+                <li>Международное сотрудничество</li>
+                <li>Формирование онлайн-сообществ</li>
+              </ul>
+            </article>
+
+            <article class="glass-card warning-card">
+              <h3>Риски</h3>
+              <ul class="feature-list">
+                <li>Дезинформация</li>
+                <li>Кибербуллинг</li>
+                <li>Нарушение конфиденциальности</li>
+                <li>Цифровое неравенство</li>
+                <li>Недопонимание без невербальных сигналов</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Цифровая коммуникация не отменяет социальное
+          взаимодействие, а изменяет его условия.
+          Её последствия зависят от способа использования
+          технологий и особенностей социальной среды.
+
+          Цифровая коммуникация расширяет возможности контакта, но не устраняет социальные различия. Доступ к технологиям, правила платформ и контекст влияют на взаимодействие.
+        </aside>
+      </section>
+
+      <!-- SLIDE 28 -->
+      <section id="network-simulator" data-chapter="Общество"
+               data-title="Симулятор социальных связей" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">05 / SOCIAL NETWORK LAB</div>
+          <h2>Как формируются <span class="gradient-text">социальные сети?</span></h2>
+
+          <div class="simulator-layout">
+            <div class="simulator-stage">
+              <svg id="social-network-svg"
+                   viewBox="0 0 800 440"
+                   role="img" aria-label="Модель социальных связей">
+                <g id="social-network-edges">
+                  <path d="M400 220 L200 100"/>
+                  <path d="M400 220 L600 100"/>
+                  <path d="M400 220 L200 340"/>
+                  <path d="M400 220 L600 340"/>
+                </g>
+
+                <g id="social-network-nodes">
+                  <circle cx="400" cy="220" r="30"/>
+                  <circle cx="200" cy="100" r="24"/>
+                  <circle cx="600" cy="100" r="24"/>
+                  <circle cx="200" cy="340" r="24"/>
+                  <circle cx="600" cy="340" r="24"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="simulator-controls">
+              <span class="panel-label">NETWORK CONTROL</span>
+
+              <div class="metric-grid">
+                <div class="metric">
+                  <strong id="network-node-count">5</strong>
+                  <span>Участники</span>
+                </div>
+
+                <div class="metric">
+                  <strong id="network-edge-count">4</strong>
+                  <span>Связи</span>
+                </div>
+
+                <div class="metric">
+                  <strong id="network-density">40%</strong>
+                  <span>Плотность</span>
+                </div>
+
+                <div class="metric">
+                  <strong id="network-components">1</strong>
+                  <span>Компоненты</span>
+                </div>
+              </div>
+
+              <button type="button" data-network-action="add-node">
+                + Добавить участника
+              </button>
+
+              <button type="button" data-network-action="add-edge">
+                + Создать связь
+              </button>
+
+              <button type="button" data-network-action="remove-edge">
+                − Удалить связь
+              </button>
+
+              <button type="button" data-network-action="reset">
+                Сбросить модель
+              </button>
+
+              <p id="network-feedback" role="status">
+                Начальная модель: пять участников и четыре связи.
+              </p>
+            </div>
+          </div>
+
+          <div class="insight-panel">
+            Плотность сети — отношение числа существующих
+            связей к максимально возможному числу связей.
+          </div>
+        </div>
+
+        <aside class="notes">
+          Это упрощённая модель неориентированной социальной
+          сети. Узлы обозначают участников, линии — связи.
+          Количество связей не показывает автоматически
+          их качество, силу или социальную значимость.
+
+          Модель представляет простой неориентированный граф. Плотность равна отношению числа существующих связей к числу возможных. Связность не показывает качество отношений, доверие или силу влияния.
+        </aside>
+      </section>
+
+      <!-- ==================================================
+           CHAPTER 06 — PRACTICE
+           ================================================== -->
+
+      <!-- SLIDE 29 -->
+      <section id="interaction-lab" data-chapter="Практика"
+               data-title="Практический симулятор" data-accent="purple">
+
+        <div class="slide-shell">
+          <div class="eyebrow">06 / INTERACTION LAB</div>
+          <h2>Лаборатория <span class="gradient-text">социальных ситуаций</span></h2>
+
+          <div class="interactive-tabs" role="group"
+               aria-label="Выбор ситуации">
+            <button type="button" data-scenario="team"
+                    aria-pressed="true">Команда</button>
+            <button type="button" data-scenario="competition"
+                    aria-pressed="false">Соперничество</button>
+            <button type="button" data-scenario="adaptation"
+                    aria-pressed="false">Новый коллектив</button>
+          </div>
+
+          <div class="scenario-banner">
+            <span class="panel-label">СИТУАЦИЯ</span>
+            <h3 id="scenario-title">Командный проект</h3>
+            <p id="scenario-description">
+              Участники учебного проекта не могут согласовать
+              распределение обязанностей.
+            </p>
+          </div>
+
+          <div id="scenario-options" class="card-grid grid-three">
+            <button class="scenario-option" type="button"
+                    data-choice="0">
+              <strong>Обсудить обязанности</strong>
+              <span>Согласовать интересы участников.</span>
+            </button>
+
+            <button class="scenario-option" type="button"
+                    data-choice="1">
+              <strong>Работать независимо</strong>
+              <span>Отказаться от координации.</span>
+            </button>
+
+            <button class="scenario-option" type="button"
+                    data-choice="2">
+              <strong>Навязать решение</strong>
+              <span>Не учитывать мнения остальных.</span>
+            </button>
+          </div>
+
+          <div class="scenario-result glass-card"
+               id="scenario-result" aria-live="polite">
+            <span class="panel-label">АНАЛИЗ ПОСЛЕДСТВИЙ</span>
+            <h3 id="scenario-result-title">Выберите действие</h3>
+            <p id="scenario-result-description">
+              Сравните возможные последствия различных
+              моделей социального поведения.
+            </p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Предложите аудитории выбрать вариант и объяснить
+          своё решение. Симулятор показывает вероятные,
+          а не гарантированные последствия поведения.
+
+          Обсудите, почему последствия выбора зависят от контекста. Симулятор иллюстрирует возможные реакции, а не предсказывает реальное поведение людей.
+        </aside>
+      </section>
+
+      <!-- SLIDE 30 -->
+      <section id="quiz" data-chapter="Практика"
+               data-title="Интерактивный тест" data-accent="green">
+
+        <div class="slide-shell">
+          <div class="eyebrow">06 / KNOWLEDGE CHALLENGE</div>
+          <h2>Проверим <span class="gradient-text">знания</span></h2>
+
+          <div id="quiz-app" class="quiz-app">
+
+            <div id="quiz-start" class="quiz-screen">
+              <div class="quiz-intro glass-card">
+                <span class="quiz-emblem" aria-hidden="true">✦</span>
+                <h3>Social Nexus Challenge</h3>
+                <p>Проверьте понимание основных понятий,
+                   видов и теорий социального взаимодействия.</p>
+
+                <div class="quiz-meta">
+                  <span>10 вопросов</span>
+                  <span>4 варианта ответа</span>
+                  <span>Без ограничения времени</span>
+                </div>
+
+                <button class="primary-button" type="button"
+                        data-quiz-action="start">
+                  Начать тест →
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-game" class="quiz-screen" hidden>
+              <div class="quiz-header">
+                <span id="quiz-counter">Вопрос 1 из 10</span>
+                <span id="quiz-score">Баллы: 0</span>
+              </div>
+
+              <progress id="quiz-progress" max="10" value="0"
+                        aria-label="Прогресс теста"></progress>
+
+              <h3 id="quiz-question" tabindex="-1"></h3>
+
+              <div id="quiz-options" class="quiz-options"
+                   role="group" aria-label="Варианты ответа"></div>
+
+              <div id="quiz-feedback" role="status"></div>
+
+              <button class="primary-button" type="button"
+                      data-quiz-action="next" disabled>
+                Следующий вопрос →
+              </button>
+            </div>
+
+            <div id="quiz-result" class="quiz-screen" hidden>
+              <div class="glass-card quiz-result-card">
+                <span class="panel-label">РЕЗУЛЬТАТ</span>
+                <strong id="quiz-final-score">0 / 10</strong>
+                <h3 id="quiz-result-title">Тест завершён</h3>
+                <p id="quiz-result-message"></p>
+
+                <button type="button" class="primary-button"
+                        data-quiz-action="restart">
+                  Пройти заново
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Тест предназначен для закрепления материала.
+          После каждого ответа участники получат объяснение,
+          позволяющее понять правильный вариант.
+
+          После каждого ответа обсуждайте объяснение. Ошибочный ответ — повод уточнить понятие, а не оценка способностей участника.
+        </aside>
+      </section>
+
+      <!-- ==================================================
+           CHAPTER 07 — CONCLUSION
+           ================================================== -->
+
+      <!-- SLIDE 31 -->
+      <section id="conclusion" data-chapter="Заключение"
+               data-title="Основные выводы" data-accent="cyan">
+
+        <div class="slide-shell">
+          <div class="eyebrow">07 / CONCLUSION</div>
+          <h2>Основные <span class="gradient-text">выводы</span></h2>
+
+          <div class="summary-grid">
+            <article class="summary-item">
+              <span>01</span>
+              <p>Социальное взаимодействие основано
+                 на взаимной ориентации действий участников.</p>
+            </article>
+
+            <article class="summary-item">
+              <span>02</span>
+              <p>Оно происходит на микро-, мезо-
+                 и макроуровнях социальной жизни.</p>
+            </article>
+
+            <article class="summary-item">
+              <span>03</span>
+              <p>Сотрудничество, конкуренция и конфликт
+                 отражают различные отношения интересов.</p>
+            </article>
+
+            <article class="summary-item">
+              <span>04</span>
+              <p>Социологические теории объясняют взаимодействие
+                 через смыслы, символы, обмен и социальные роли.</p>
+            </article>
+
+            <article class="summary-item">
+              <span>05</span>
+              <p>Цифровые технологии создают новые возможности
+                 и вызовы для общественной коммуникации.</p>
+            </article>
+          </div>
+
+          <div class="feature-panel final-statement">
+            <h3>Социальное взаимодействие — один из фундаментальных
+                механизмов формирования и развития общества.</h3>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Подводя итог, можно сказать, что социальное
+          взаимодействие связывает индивидуальное поведение
+          с более широкими общественными процессами.
+          Его изучение помогает понимать социальную реальность.
+
+          Вернитесь к начальному вопросу: взаимная ориентация действий отличает взаимодействие от простого присутствия. Попросите привести собственный пример и объяснить его с помощью одной теории.
+        </aside>
+      </section>
+
+      <!-- SLIDE 32 -->
+      <section id="sources" data-chapter="Заключение"
+               data-title="Источники и завершение" data-accent="indigo">
+
+        <div class="slide-shell">
+          <div class="eyebrow">07 / REFERENCES</div>
+          <h2>Научные <span class="gradient-text">источники</span></h2>
+
+          <div class="bibliography">
+            <article class="reference-item">
+              <span>01</span>
+              <div>
+                <strong>Max Weber</strong>
+                <p>Wirtschaft und Gesellschaft. 1922.</p>
+                <small>Экономика и общество.</small>
+              </div>
+            </article>
+
+            <article class="reference-item">
+              <span>02</span>
+              <div>
+                <strong>George Herbert Mead</strong>
+                <p>Mind, Self, and Society. 1934.</p>
+                <small>Разум, Я и общество.</small>
+              </div>
+            </article>
+
+            <article class="reference-item">
+              <span>03</span>
+              <div>
+                <strong>George C. Homans</strong>
+                <p>Social Behavior: Its Elementary Forms. 1961.</p>
+                <small>Социальное поведение: его элементарные формы.</small>
+              </div>
+            </article>
+
+            <article class="reference-item">
+              <span>04</span>
+              <div>
+                <strong>Erving Goffman</strong>
+                <p>The Presentation of Self in Everyday Life. 1959.</p>
+                <small>Представление себя другим в повседневной жизни.</small>
+              </div>
+            </article>
+
+            <article class="reference-item">
+              <span>05</span>
+              <div>
+                <strong>Pitirim A. Sorokin</strong>
+                <p>Society, Culture, and Personality. 1947.</p>
+                <small>Общество, культура и личность.</small>
+              </div>
+            </article>
+
+            <article class="reference-item">
+              <span>06</span>
+              <div>
+                <strong>Herbert Blumer</strong>
+                <p>Symbolic Interactionism: Perspective and Method. 1969.</p>
+                <small>Символический интеракционизм.</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="closing-panel">
+            <h3>Спасибо за внимание!</h3>
+            <p>Вопросы и обсуждение</p>
+
+            <button class="primary-button" type="button"
+                    data-action="home">
+              Вернуться к началу ↗
+            </button>
+          </div>
+        </div>
+
+        <aside class="notes">
+          В презентации использованы обобщения классических
+          социологических подходов. Приведённые определения
+          являются учебными формулировками, а не прямыми цитатами.
+          Поблагодарите аудиторию и предложите задать вопросы.
+
+          Библиография содержит классические работы, а не ссылки на конкретные страницы. Для письменной работы необходимо уточнить используемое издание и страницы.
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================================================
+       APPLICATION FOOTER
+       ================================================== -->
+
+  <footer class="app-footer">
+    <div class="presentation-status">
+      <span class="status-dot"></span>
+      <span>SOCIAL NEXUS</span>
+      <span class="footer-separator">/</span>
+      <span>СОЦИОЛОГИЯ</span>
+    </div>
+
+    <div class="presentation-progress">
+      <div class="progress-track" role="progressbar"
+           aria-label="Прогресс презентации"
+           aria-valuemin="0" aria-valuemax="100"
+           aria-valuenow="0" id="presentation-progress">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <span id="progress-percent">0%</span>
+    </div>
+
+    <nav class="slide-navigation" aria-label="Навигация по слайдам">
+      <button type="button" data-action="prev"
+              aria-label="Предыдущий слайд">←</button>
+
+      <div class="slide-counter">
+        <strong id="current-slide">01</strong>
+        <span>/</span>
+        <span id="total-slides">32</span>
+      </div>
+
+      <button type="button" data-action="next"
+              aria-label="Следующий слайд">→</button>
+    </nav>
+  </footer>
+
+  <!-- ==================================================
+       NAVIGATION PANEL
+       ================================================== -->
+
+  <dialog id="navigation-panel" class="navigation-panel"
+          aria-labelledby="navigation-title">
+
+    <div class="panel-header">
+      <div>
+        <span class="panel-label">PRESENTATION MAP</span>
+        <h2 id="navigation-title">Содержание</h2>
+      </div>
+
+      <button type="button" data-action="close-menu"
+              aria-label="Закрыть содержание">×</button>
+    </div>
+
+    <div class="navigation-search">
+      <label for="slide-search">Поиск слайда</label>
+      <input type="search" id="slide-search"
+             placeholder="Введите название..."
+             autocomplete="off">
+    </div>
+
+    <nav id="slide-menu" aria-label="Оглавление">
+      <!-- Список формируется из заголовков слайдов в logic.js -->
+    </nav>
+
+    <p id="search-empty" hidden>Слайды не найдены.</p>
+  </dialog>
+
+  <!-- ==================================================
+       HELP PANEL
+       ================================================== -->
+
+  <dialog id="help-panel" class="help-panel"
+          aria-labelledby="help-title">
+
+    <div class="panel-header">
+      <div>
+        <span class="panel-label">CONTROL CENTER</span>
+        <h2 id="help-title">Управление</h2>
+      </div>
+
+      <button type="button" data-action="close-help"
+              aria-label="Закрыть справку">×</button>
+    </div>
+
+    <div class="shortcut-list">
+      <div><span>Следующий слайд</span><kbd>→</kbd></div>
+      <div><span>Предыдущий слайд</span><kbd>←</kbd></div>
+      <div><span>Первый слайд</span><kbd>Home</kbd></div>
+      <div><span>Последний слайд</span><kbd>End</kbd></div>
+      <div><span>Полноэкранный режим</span><kbd>F</kbd></div>
+      <div><span>Содержание</span><kbd>M</kbd></div>
+      <div><span>Звуковые эффекты</span><kbd>U</kbd></div>
+      <div><span>Обзор слайдов</span><kbd>O</kbd></div>
+      <div><span>Заметки докладчика</span><kbd>S</kbd></div>
+      <div><span>Закрыть панель</span><kbd>Esc</kbd></div>
+    </div>
+
+    <div class="insight-panel">
+      Презентация поддерживает клавиатуру,
+      сенсорное управление и экранные кнопки.
+    </div>
+  </dialog>
+
+  <!-- GLOBAL NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container"
+       role="status" aria-live="polite"></div>
+
+  <noscript>
+    Для работы интерактивной презентации необходимо
+    включить JavaScript в браузере.
+  </noscript>
+
+  <!-- APPLICATION ENTRY POINT -->
+  <script type="module" src="./js/logic.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "social-interaction-presentation",
+  "version": "2.0.0",
+  "description": "Social Nexus v2.0 — Premium Interactive Sociology Presentation",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "sociology",
+    "social-interaction",
+    "reveal.js",
+    "vite",
+    "interactive-presentation"
+  ],
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "reveal.js": "^6.0.2"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "license": "UNLICENSED"
+}
