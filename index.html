@@ -44,13 +44,13 @@
     <nav class="toolbar" aria-label="Управление презентацией">
       <button type="button" data-action="menu"
               aria-controls="navigation-panel"
-              aria-expanded="false" title="Оглавление">
+              aria-expanded="false" title="Оглавление" aria-label="Оглавление">
         <span aria-hidden="true">☷</span>
         <span>Содержание</span>
       </button>
 
       <button type="button" data-action="sound"
-              aria-pressed="false" title="Звуковые эффекты">
+              aria-pressed="false" title="Звуковые эффекты" aria-label="Звуковые эффекты">
         <span aria-hidden="true">♫</span>
         <span>Звук</span>
       </button>
@@ -59,6 +59,9 @@
               title="Полноэкранный режим" aria-label="Полноэкранный режим">
         <span aria-hidden="true">⛶</span>
       </button>
+
+      <button type="button" id="living-toggle" aria-pressed="true"
+              title="Визуальные эффекты" aria-label="Визуальные эффекты">✦</button>
 
       <button type="button" data-action="help"
               title="Справка по управлению" aria-label="Справка по управлению">?</button>
@@ -127,6 +130,11 @@
                 <path d="M300 300 L300 520 M300 300 L110 410"/>
                 <path d="M300 300 L110 190 M110 190 L490 410"/>
                 <path d="M490 190 L110 410 M300 80 L300 520"/>
+              </g>
+
+              <g aria-hidden="true" fill="none" stroke="#67e8f9" stroke-width="5" stroke-linecap="round" pointer-events="none">
+                <path class="living-signal" d="M300 300 L300 80 L490 190 L300 300"/>
+                <path class="living-signal" d="M300 300 L110 410 L300 520 L300 300"/>
               </g>
 
               <g class="network-nodes">
@@ -1399,7 +1407,7 @@
 
         <div class="slide-shell">
           <div class="eyebrow">04 / THEORY EXPLORER</div>
-          <h2>Пять взглядов на <span class="gradient-text">взаимодействие</span></h2>
+          <h2>Десять взглядов на <span class="gradient-text">взаимодействие</span></h2>
 
           <div class="interactive-tabs" role="group"
                aria-label="Выбор социологической теории">
@@ -1413,6 +1421,11 @@
                     aria-pressed="false">Гофман</button>
             <button type="button" data-theory="sorokin"
                     aria-pressed="false">Сорокин</button>
+            <button type="button" data-theory="festinger" aria-pressed="false">Фестингер</button>
+            <button type="button" data-theory="tajfel" aria-pressed="false">Тэджфел</button>
+            <button type="button" data-theory="bandura" aria-pressed="false">Бандура</button>
+            <button type="button" data-theory="granovetter" aria-pressed="false">Грановеттер</button>
+            <button type="button" data-theory="blumer" aria-pressed="false">Блумер</button>
           </div>
 
           <div class="scenario-banner">
@@ -1684,6 +1697,29 @@
           <div class="eyebrow">05 / SOCIAL NETWORK LAB</div>
           <h2>Как формируются <span class="gradient-text">социальные сети?</span></h2>
 
+          <div class="lab-toolbar">
+            <label>Модель сети
+              <select id="lab-preset">
+                <option value="star">Звезда</option>
+                <option value="chain">Цепочка</option>
+                <option value="ring">Кольцо</option>
+                <option value="groups">Две группы</option>
+                <option value="complete">Полная сеть</option>
+              </select>
+            </label>
+            <button type="button" id="lab-load">Загрузить модель</button>
+            <label>Режим
+              <select id="lab-mode">
+                <option value="normal">Связи</option>
+                <option value="degree">Центральность</option>
+                <option value="groups">Компоненты</option>
+                <option value="path">Кратчайший путь</option>
+              </select>
+            </label>
+            <label>От <select id="lab-from"></select></label>
+            <label>До <select id="lab-to"></select></label>
+          </div>
+          <p id="lab-analysis" class="lab-analysis" role="status"></p>
           <div class="simulator-layout">
             <div class="simulator-stage">
               <svg id="social-network-svg"
@@ -1774,6 +1810,278 @@
            ================================================== -->
 
       <!-- SLIDE 29 -->
+      <section id="social-perception" data-chapter="Социальная психология" data-title="Социальное восприятие" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Социальное восприятие: <span class="gradient-text">Как мы понимаем других</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Наблюдение</h3><p>Мы замечаем слова, поступки и контекст.</p></article>
+            <article class="glass-card"><h3>Интерпретация</h3><p>Один поступок может иметь разные объяснения.</p></article>
+            <article class="glass-card"><h3>Проверка</h3><p>Уточняющий вопрос помогает проверить предположение.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Одногруппник молчит: он не согласен или просто обдумывает ответ?</summary>
+            <p>Сравните объяснения через понятия: наблюдение, интерпретация, проверка. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Одногруппник молчит: он не согласен или просто обдумывает ответ? Предложите аудитории назвать несколько возможных объяснений. Наблюдение: Мы замечаем слова, поступки и контекст. Интерпретация: Один поступок может иметь разные объяснения. Проверка: Уточняющий вопрос помогает проверить предположение. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="attribution" data-chapter="Социальная психология" data-title="Атрибуция" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Атрибуция: <span class="gradient-text">Причины поведения</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Личность</h3><p>Объяснение через качества человека.</p></article>
+            <article class="glass-card"><h3>Ситуация</h3><p>Объяснение через обстоятельства.</p></article>
+            <article class="glass-card"><h3>Баланс</h3><p>Учитывайте обе группы причин.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Студент опоздал: какие обстоятельства могли повлиять?</summary>
+            <p>Сравните объяснения через понятия: личность, ситуация, баланс. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Студент опоздал: какие обстоятельства могли повлиять? Предложите аудитории назвать несколько возможных объяснений. Личность: Объяснение через качества человека. Ситуация: Объяснение через обстоятельства. Баланс: Учитывайте обе группы причин. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="empathy" data-chapter="Социальная психология" data-title="Эмпатия" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Эмпатия: <span class="gradient-text">Понимание перспективы</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Перспектива</h3><p>Попытка понять точку зрения другого.</p></article>
+            <article class="glass-card"><h3>Слушание</h3><p>Внимание к словам без поспешной оценки.</p></article>
+            <article class="glass-card"><h3>Границы</h3><p>Понимание не требует согласия.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как выразить понимание, сохранив собственную позицию?</summary>
+            <p>Сравните объяснения через понятия: перспектива, слушание, границы. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как выразить понимание, сохранив собственную позицию? Предложите аудитории назвать несколько возможных объяснений. Перспектива: Попытка понять точку зрения другого. Слушание: Внимание к словам без поспешной оценки. Границы: Понимание не требует согласия. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="stereotypes" data-chapter="Социальная психология" data-title="Стереотипы" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Стереотипы: <span class="gradient-text">Обобщения и ошибки</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Категория</h3><p>Групповые признаки упрощают восприятие.</p></article>
+            <article class="glass-card"><h3>Риск</h3><p>Обобщение не описывает каждого участника.</p></article>
+            <article class="glass-card"><h3>Проверка</h3><p>Оценивайте конкретные факты и поступки.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Почему нельзя судить о способностях человека по принадлежности к группе?</summary>
+            <p>Сравните объяснения через понятия: категория, риск, проверка. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Почему нельзя судить о способностях человека по принадлежности к группе? Предложите аудитории назвать несколько возможных объяснений. Категория: Групповые признаки упрощают восприятие. Риск: Обобщение не описывает каждого участника. Проверка: Оценивайте конкретные факты и поступки. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="group-identity" data-chapter="Групповая динамика" data-title="Групповая идентичность" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Групповая идентичность: <span class="gradient-text">Принадлежность и различия</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Мы</h3><p>Принадлежность может укреплять поддержку.</p></article>
+            <article class="glass-card"><h3>Они</h3><p>Различия иногда усиливают предвзятость.</p></article>
+            <article class="glass-card"><h3>Общая цель</h3><p>Совместная задача помогает искать точки соприкосновения.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как объединить две учебные команды?</summary>
+            <p>Сравните объяснения через понятия: мы, они, общая цель. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как объединить две учебные команды? Предложите аудитории назвать несколько возможных объяснений. Мы: Принадлежность может укреплять поддержку. Они: Различия иногда усиливают предвзятость. Общая цель: Совместная задача помогает искать точки соприкосновения. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="conformity" data-chapter="Групповая динамика" data-title="Конформизм" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Конформизм: <span class="gradient-text">Влияние большинства</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Нормативное</h3><p>Желание быть принятым группой.</p></article>
+            <article class="glass-card"><h3>Информационное</h3><p>Ориентация на знания других.</p></article>
+            <article class="glass-card"><h3>Самостоятельность</h3><p>Проверка аргументов до согласия.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Что делать, если большинство поддерживает ошибочный ответ?</summary>
+            <p>Сравните объяснения через понятия: нормативное, информационное, самостоятельность. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Что делать, если большинство поддерживает ошибочный ответ? Предложите аудитории назвать несколько возможных объяснений. Нормативное: Желание быть принятым группой. Информационное: Ориентация на знания других. Самостоятельность: Проверка аргументов до согласия. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="leadership" data-chapter="Групповая динамика" data-title="Лидерство" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Лидерство: <span class="gradient-text">Координация группы</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Задача</h3><p>Организация работы и распределение ресурсов.</p></article>
+            <article class="glass-card"><h3>Отношения</h3><p>Поддержка участия и доверия.</p></article>
+            <article class="glass-card"><h3>Контекст</h3><p>Подход зависит от задачи и состава группы.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как распределить лидерские функции в проекте?</summary>
+            <p>Сравните объяснения через понятия: задача, отношения, контекст. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как распределить лидерские функции в проекте? Предложите аудитории назвать несколько возможных объяснений. Задача: Организация работы и распределение ресурсов. Отношения: Поддержка участия и доверия. Контекст: Подход зависит от задачи и состава группы. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="group-decisions" data-chapter="Групповая динамика" data-title="Групповые решения" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Групповые решения: <span class="gradient-text">От мнений к решению</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Идеи</h3><p>Сначала соберите независимые предложения.</p></article>
+            <article class="glass-card"><h3>Оценка</h3><p>Сравните аргументы по общим критериям.</p></article>
+            <article class="glass-card"><h3>Решение</h3><p>Зафиксируйте выбор и причины.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Почему полезно выслушать несогласных до голосования?</summary>
+            <p>Сравните объяснения через понятия: идеи, оценка, решение. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Почему полезно выслушать несогласных до голосования? Предложите аудитории назвать несколько возможных объяснений. Идеи: Сначала соберите независимые предложения. Оценка: Сравните аргументы по общим критериям. Решение: Зафиксируйте выбор и причины. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="digital-context" data-chapter="Цифровое общество" data-title="Цифровая коммуникация" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Цифровая коммуникация: <span class="gradient-text">Контекст сообщения</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Текст</h3><p>Интонация часто неочевидна.</p></article>
+            <article class="glass-card"><h3>Канал</h3><p>Выбор канала зависит от задачи.</p></article>
+            <article class="glass-card"><h3>Уточнение</h3><p>Переспросите, если смысл неоднозначен.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как избежать недопонимания в учебном чате?</summary>
+            <p>Сравните объяснения через понятия: текст, канал, уточнение. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как избежать недопонимания в учебном чате? Предложите аудитории назвать несколько возможных объяснений. Текст: Интонация часто неочевидна. Канал: Выбор канала зависит от задачи. Уточнение: Переспросите, если смысл неоднозначен. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="weak-ties" data-chapter="Цифровое общество" data-title="Слабые связи" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Слабые связи: <span class="gradient-text">Мосты между группами</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Близкие связи</h3><p>Часто обеспечивают поддержку.</p></article>
+            <article class="glass-card"><h3>Слабые связи</h3><p>Могут открывать доступ к новой информации.</p></article>
+            <article class="glass-card"><h3>Мосты</h3><p>Соединяют разные круги общения.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Откуда студент может узнать о новой стажировке?</summary>
+            <p>Сравните объяснения через понятия: близкие связи, слабые связи, мосты. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Откуда студент может узнать о новой стажировке? Предложите аудитории назвать несколько возможных объяснений. Близкие связи: Часто обеспечивают поддержку. Слабые связи: Могут открывать доступ к новой информации. Мосты: Соединяют разные круги общения. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="information-flow" data-chapter="Цифровое общество" data-title="Распространение информации" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Распространение информации: <span class="gradient-text">От сообщения к сети</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Источник</h3><p>У сообщения есть происхождение.</p></article>
+            <article class="glass-card"><h3>Передача</h3><p>Участники решают, делиться ли им.</p></article>
+            <article class="glass-card"><h3>Проверка</h3><p>Популярность не доказывает достоверность.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Что проверить перед пересылкой новости?</summary>
+            <p>Сравните объяснения через понятия: источник, передача, проверка. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Что проверить перед пересылкой новости? Предложите аудитории назвать несколько возможных объяснений. Источник: У сообщения есть происхождение. Передача: Участники решают, делиться ли им. Проверка: Популярность не доказывает достоверность. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="digital-norms" data-chapter="Цифровое общество" data-title="Цифровые нормы" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Цифровые нормы: <span class="gradient-text">Ответственное общение</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Согласие</h3><p>Учитывайте разрешение на публикацию чужих данных.</p></article>
+            <article class="glass-card"><h3>Уважение</h3><p>Критикуйте аргумент, а не человека.</p></article>
+            <article class="glass-card"><h3>Достоверность</h3><p>Отделяйте факты от предположений.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Какие правила полезны для общего учебного чата?</summary>
+            <p>Сравните объяснения через понятия: согласие, уважение, достоверность. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Какие правила полезны для общего учебного чата? Предложите аудитории назвать несколько возможных объяснений. Согласие: Учитывайте разрешение на публикацию чужих данных. Уважение: Критикуйте аргумент, а не человека. Достоверность: Отделяйте факты от предположений. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="feedback" data-chapter="Коммуникация" data-title="Обратная связь" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Обратная связь: <span class="gradient-text">Диалог вместо монолога</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Сообщение</h3><p>Сформулируйте мысль конкретно.</p></article>
+            <article class="glass-card"><h3>Понимание</h3><p>Попросите собеседника уточнить смысл.</p></article>
+            <article class="glass-card"><h3>Коррекция</h3><p>Исправьте недопонимание.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как проверить, что инструкция понята правильно?</summary>
+            <p>Сравните объяснения через понятия: сообщение, понимание, коррекция. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как проверить, что инструкция понята правильно? Предложите аудитории назвать несколько возможных объяснений. Сообщение: Сформулируйте мысль конкретно. Понимание: Попросите собеседника уточнить смысл. Коррекция: Исправьте недопонимание. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="barriers" data-chapter="Коммуникация" data-title="Барьеры общения" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Барьеры общения: <span class="gradient-text">Что мешает пониманию</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Язык</h3><p>Неизвестные термины и неоднозначность.</p></article>
+            <article class="glass-card"><h3>Контекст</h3><p>Разные ожидания и исходные знания.</p></article>
+            <article class="glass-card"><h3>Среда</h3><p>Шум, задержки и технические проблемы.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как объяснить сложный термин новичку?</summary>
+            <p>Сравните объяснения через понятия: язык, контекст, среда. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как объяснить сложный термин новичку? Предложите аудитории назвать несколько возможных объяснений. Язык: Неизвестные термины и неоднозначность. Контекст: Разные ожидания и исходные знания. Среда: Шум, задержки и технические проблемы. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="negotiation" data-chapter="Коммуникация" data-title="Переговоры" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Переговоры: <span class="gradient-text">Интересы и позиции</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Позиция</h3><p>То, чего участник требует.</p></article>
+            <article class="glass-card"><h3>Интерес</h3><p>Причина, по которой это важно.</p></article>
+            <article class="glass-card"><h3>Варианты</h3><p>Поиск решения с учётом интересов сторон.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Два участника хотят один ресурс: какие альтернативы возможны?</summary>
+            <p>Сравните объяснения через понятия: позиция, интерес, варианты. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Два участника хотят один ресурс: какие альтернативы возможны? Предложите аудитории назвать несколько возможных объяснений. Позиция: То, чего участник требует. Интерес: Причина, по которой это важно. Варианты: Поиск решения с учётом интересов сторон. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
+      <section id="conflict-resolution" data-chapter="Коммуникация" data-title="Разрешение конфликтов" data-accent="indigo">
+        <div class="slide-shell">
+          <div class="eyebrow">SOCIAL NEXUS / EXPLORE</div>
+          <h2>Разрешение конфликтов: <span class="gradient-text">Конструктивное обсуждение</span></h2>
+          <div class="card-grid grid-three">
+            <article class="glass-card"><h3>Факты</h3><p>Опишите проблему без обвинений.</p></article>
+            <article class="glass-card"><h3>Интересы</h3><p>Выслушайте потребности сторон.</p></article>
+            <article class="glass-card"><h3>Договорённость</h3><p>Согласуйте конкретный следующий шаг.</p></article>
+          </div>
+          <details class="glass-card expansion-discussion">
+            <summary>Обсудить: Как обсудить неравномерное распределение задач?</summary>
+            <p>Сравните объяснения через понятия: факты, интересы, договорённость. Назовите конкретный пример и объясните, какие данные помогли бы проверить ваш вывод.</p>
+          </details>
+        </div>
+        <aside class="notes">Как обсудить неравномерное распределение задач? Предложите аудитории назвать несколько возможных объяснений. Факты: Опишите проблему без обвинений. Интересы: Выслушайте потребности сторон. Договорённость: Согласуйте конкретный следующий шаг. Не представляйте учебный пример как универсальный закон.</aside>
+      </section>
+
       <section id="interaction-lab" data-chapter="Практика"
                data-title="Практический симулятор" data-accent="purple">
 
@@ -1789,6 +2097,11 @@
                     aria-pressed="false">Соперничество</button>
             <button type="button" data-scenario="adaptation"
                     aria-pressed="false">Новый коллектив</button>
+            <button type="button" data-scenario="chat" aria-pressed="false">Чат</button>
+            <button type="button" data-scenario="rumor" aria-pressed="false">Слух</button>
+            <button type="button" data-scenario="roles" aria-pressed="false">Роли</button>
+            <button type="button" data-scenario="majority" aria-pressed="false">Большинство</button>
+            <button type="button" data-scenario="resource" aria-pressed="false">Ресурс</button>
           </div>
 
           <div class="scenario-banner">
@@ -1858,7 +2171,7 @@
                    видов и теорий социального взаимодействия.</p>
 
                 <div class="quiz-meta">
-                  <span>10 вопросов</span>
+                  <span>25 вопросов</span>
                   <span>4 варианта ответа</span>
                   <span>Без ограничения времени</span>
                 </div>
@@ -2039,6 +2352,11 @@
                 <small>Символический интеракционизм.</small>
               </div>
             </article>
+            <article class="reference-item"><span>07</span><div><strong>Leon Festinger</strong><p>A Theory of Social Comparison Processes. 1954.</p></div></article>
+            <article class="reference-item"><span>08</span><div><strong>Henri Tajfel, John Turner</strong><p>An Integrative Theory of Intergroup Conflict. 1979.</p></div></article>
+            <article class="reference-item"><span>09</span><div><strong>Albert Bandura</strong><p>Social Learning Theory. 1977.</p></div></article>
+            <article class="reference-item"><span>10</span><div><strong>Mark Granovetter</strong><p>The Strength of Weak Ties. 1973.</p></div></article>
+            <article class="reference-item"><span>11</span><div><strong>Roger Fisher, William Ury</strong><p>Getting to Yes. 1981.</p></div></article>
           </div>
 
           <div class="closing-panel">
@@ -2095,7 +2413,7 @@
       <div class="slide-counter">
         <strong id="current-slide">01</strong>
         <span>/</span>
-        <span id="total-slides">32</span>
+        <span id="total-slides">48</span>
       </div>
 
       <button type="button" data-action="next"
@@ -2123,8 +2441,14 @@
     <div class="navigation-search">
       <label for="slide-search">Поиск слайда</label>
       <input type="search" id="slide-search"
-             placeholder="Введите название..."
+             placeholder="Название, номер или ключевое слово..."
              autocomplete="off">
+    </div>
+
+    <div class="navigation-filters">
+      <label for="chapter-filter">Раздел</label>
+      <select id="chapter-filter"><option value="">Все разделы</option></select>
+      <p id="search-count" role="status" aria-live="polite"></p>
     </div>
 
     <nav id="slide-menu" aria-label="Оглавление">

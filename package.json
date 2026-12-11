@@ -1,11 +1,13 @@
 {
   "name": "social-interaction-presentation",
-  "version": "2.0.0",
-  "description": "Social Nexus v2.0 — Premium Interactive Sociology Presentation",
+  "version": "3.0.0",
+  "description": "Social Nexus v3.0 — Aurora Edition",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test",
+    "check": "node --check js/logic.js"
   },
   "keywords": [
     "sociology",

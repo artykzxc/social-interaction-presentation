@@ -1,0 +1,359 @@
+/* =====================================================
+   SOCIAL NEXUS — CINEMATIC ATMOSPHERE 3.0
+   Cycle 04
+   ===================================================== */
+
+@media screen {
+
+  /* 01. Atmospheric background */
+
+  .ambient-background {
+    background:
+      radial-gradient(
+        ellipse at 8% 5%,
+        #312e8138,
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse at 90% 15%,
+        #164e6328,
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 65% 95%,
+        #581c8728,
+        transparent 55%
+      ),
+      linear-gradient(
+        145deg,
+        #050811,
+        #0a1020 55%,
+        #070b16
+      );
+  }
+
+  .orb-one {
+    background: radial-gradient(
+      circle,
+      #818cf8,
+      #4338ca55 35%,
+      transparent 72%
+    );
+    opacity: .20;
+  }
+
+  .orb-two {
+    background: radial-gradient(
+      circle,
+      #22d3ee,
+      #0369a155 35%,
+      transparent 72%
+    );
+    opacity: .16;
+  }
+
+  .orb-three {
+    background: radial-gradient(
+      circle,
+      #a855f7,
+      #6d28d955 35%,
+      transparent 72%
+    );
+    opacity: .13;
+  }
+
+  .background-grid {
+    background-size: 64px 64px;
+
+    mask-image: radial-gradient(
+      ellipse at 50% 45%,
+      black,
+      transparent 82%
+    );
+  }
+
+  #network-canvas {
+    opacity: .48;
+  }
+
+  /* 02. Slide lighting */
+
+  .reveal .slides > section {
+    background-image:
+      radial-gradient(
+        ellipse at 5% 0%,
+        color-mix(
+          in srgb,
+          var(--accent) 12%,
+          transparent
+        ),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 95% 100%,
+        #38bdf80b,
+        transparent 48%
+      );
+  }
+
+  /* 03. Cinematic hero */
+
+  .reveal .slides > #intro {
+    background-image:
+      radial-gradient(
+        ellipse at 78% 48%,
+        #4338ca24,
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse at 0% 0%,
+        #818cf812,
+        transparent 50%
+      );
+  }
+
+  #intro .hero-content h1 {
+    text-shadow: 0 4px 32px #0005;
+  }
+
+  #intro .hero-content .gradient-text {
+    background-image: linear-gradient(
+      110deg,
+      #c7d2fe 0%,
+      #818cf8 35%,
+      #a78bfa 65%,
+      #67e8f9 100%
+    );
+  }
+
+  #intro .hero-visual {
+    position: relative;
+    isolation: isolate;
+  }
+
+  #intro .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+      circle,
+      #6366f126,
+      #312e8112 45%,
+      transparent 72%
+    );
+  }
+
+  #intro .hero-network {
+    filter: drop-shadow(0 0 20px #818cf833);
+  }
+
+  #intro .network-rings {
+    stroke: #a5b4fc;
+    opacity: .42;
+  }
+
+  #intro .network-connections {
+    stroke: #a5b4fc;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .68;
+  }
+
+  #intro .network-nodes circle {
+    fill: #1e3158;
+    stroke: #c7d2fe;
+  }
+
+  #intro .network-core {
+    fill: #1e2855;
+    stroke: #c7d2fe;
+    stroke-width: 3;
+  }
+
+  #intro .network-core-label {
+    fill: #f8fafc;
+  }
+
+  /* 04. Premium tags */
+
+  #intro .tag-list span {
+    border-color: #818cf855;
+    background: linear-gradient(
+      145deg,
+      #242d4c,
+      #121b30
+    );
+
+    box-shadow: inset 0 1px 0 #ffffff0e;
+  }
+
+  #intro .primary-button {
+    box-shadow:
+      0 10px 30px #6366f14d,
+      inset 0 1px 0 #ffffff30;
+  }
+
+  /* 05. Closing slide */
+
+  #conclusion .summary-item {
+    background:
+      radial-gradient(
+        ellipse at left center,
+        color-mix(
+          in srgb,
+          var(--accent) 10%,
+          transparent
+        ),
+        transparent 65%
+      ),
+      linear-gradient(145deg,#19253b,#0d1627);
+  }
+
+  #sources .closing-panel {
+    background:
+      radial-gradient(
+        ellipse at center,
+        #6366f11a,
+        transparent 75%
+      ),
+      #10192b;
+  }
+}
+
+/* 06. Cinematic entrance */
+
+@keyframes cinematic-enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cinematic-network-enter {
+  from {
+    opacity: 0;
+    scale: .96;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes cinematic-core-light {
+  0%, 100% {
+    opacity: .65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 07. Active slide animations */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  .reveal:not(.overview)
+  #intro.present .hero-content > * {
+    animation:
+      cinematic-enter
+      650ms
+      cubic-bezier(.2,.75,.25,1)
+      backwards;
+  }
+
+  #intro.present .hero-content > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  #intro.present .hero-content > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  #intro.present .hero-content > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  #intro.present .hero-content > :nth-child(5) {
+    animation-delay: 360ms;
+  }
+
+  .reveal:not(.overview)
+  #intro.present .hero-network {
+    animation:
+      cinematic-network-enter
+      900ms
+      cubic-bezier(.2,.75,.25,1)
+      120ms
+      backwards;
+  }
+
+  html:not(.motion-lite)
+  .reveal:not(.overview)
+  #intro.present .hero-visual::before {
+    animation:
+      cinematic-core-light
+      6s ease-in-out infinite;
+  }
+}
+
+/* 08. Performance */
+
+@media screen {
+
+  .motion-lite .ambient-orb {
+    animation: none;
+  }
+
+  .motion-lite #intro .hero-network {
+    filter: none;
+  }
+
+  .motion-lite #intro .network-rings,
+  .motion-lite #intro .network-nodes circle {
+    animation: none;
+  }
+
+  .reveal.overview #intro .hero-visual::before {
+    animation: none;
+  }
+}
+
+/* 09. Accessibility */
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+  #intro .hero-content > *,
+  #intro .hero-network,
+  #intro .hero-visual::before {
+    animation: none !important;
+  }
+}
+
+@media screen and (prefers-contrast: more) {
+
+  #intro .hero-content .gradient-text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  #intro .tag-list span {
+    background: #101827;
+    border-color: #a9b7ce;
+  }
+
+  #intro .network-connections,
+  #intro .network-rings {
+    opacity: 1;
+  }
+}

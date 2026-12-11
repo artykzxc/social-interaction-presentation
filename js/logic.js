@@ -1,9 +1,22 @@
 
 import Reveal from 'reveal.js';
 
+import { SocialNetworkModel } from './models/social-network.js';
+import { createLiveScienceAPI } from './core/live-science-api.js';
 import 'reveal.js/reset.css';
 import 'reveal.js/reveal.css';
 import '../css/style.css';
+import '../css/premium.css';
+import '../css/motion.css';
+import { initMotionEffects } from './effects/motion.js';
+import '../css/experience.css';
+import '../css/cinematic.css';
+import '../css/laboratory.css';
+import '../css/responsive.css';
+import '../css/living.css';
+import { initLivingEffects } from './effects/living.js';
+import { initLaboratory } from './effects/laboratory.js';
+import { initExperienceEffects } from './effects/experience.js';
 
 // ============================================================
 // SOCIAL NEXUS — INTERACTIVE ENGINE 2.0
@@ -32,7 +45,7 @@ const motionPreference = window.matchMedia(
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const CONFIG = Object.freeze({
-  version: '2.0.0',
+  version: '3.0.0',
   width: 1920,
   height: 1080,
   maxNetworkNodes: 16,
@@ -168,6 +181,7 @@ function animateElement(
   if (
     !element ||
     motionPreference.matches ||
+    document.documentElement.classList.contains('living-off') ||
     typeof element.animate !== 'function'
   ) {
     return;
@@ -178,16 +192,14 @@ function animateElement(
   const animation = element.animate(
     [
       {
-        opacity: 0.5,
-        transform: `translateY(${distance}px)`,
+        opacity: 0.78,
       },
       {
         opacity: 1,
-        transform: 'translateY(0)',
       },
     ],
     {
-      duration,
+      duration: Math.max(duration, 420),
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     }
   );
@@ -1065,6 +1077,11 @@ const THEORY_DATA = Object.freeze({
 
     keyword: 'Социокультурное взаимодействие',
   },
+  festinger: {"name": "ЛЕОН ФЕСТИНГЕР", "heading": "Социальное сравнение", "description": "Студенты сопоставляют свои результаты с результатами других, особенно когда объективный критерий неясен.", "keyword": "Социальное сравнение"},
+  tajfel: {"name": "АНРИ ТЭДЖФЕЛ И ДЖОН ТЁРНЕР", "heading": "Социальная идентичность", "description": "Принадлежность к команде становится частью самоопределения и может влиять на оценку других групп.", "keyword": "Социальная идентичность"},
+  bandura: {"name": "АЛЬБЕРТ БАНДУРА", "heading": "Наблюдение и обучение", "description": "Участники осваивают способы работы, наблюдая за действиями других и их последствиями.", "keyword": "Социальное научение"},
+  granovetter: {"name": "МАРК ГРАНОВЕТТЕР", "heading": "Слабые связи", "description": "Знакомые вне близкого круга могут сообщить команде о новых ресурсах и возможностях.", "keyword": "Слабые связи"},
+  blumer: {"name": "ГЕРБЕРТ БЛУМЕР", "heading": "Интерпретация значений", "description": "Студенты согласуют значение терминов и пересматривают его в ходе совместной работы.", "keyword": "Символический интеракционизм"},
 });
 
 class TheoryExplorer {
@@ -1368,109 +1385,47 @@ class SocialNetworkLab {
     sound.play();
   }
 
-  getDegrees() {
-    const degrees = new Map(
-      this.nodes.map(id => [id, 0])
+
+  /**
+   * Creates an independent scientific model
+   * from the current laboratory state.
+   */
+  createModel() {
+    const edges = [...this.edges].map(
+      edge => edge.split(':').map(Number)
     );
 
-    for (const edge of this.edges) {
-      const [a, b] = edge.split(':').map(Number);
+    return new SocialNetworkModel(
+      this.nodes,
+      edges
+    );
+  }
 
-      degrees.set(a, degrees.get(a) + 1);
-      degrees.set(b, degrees.get(b) + 1);
-    }
-
-    return degrees;
+  getDegrees() {
+    return this.createModel().getDegrees();
   }
 
   getAdjacency() {
-    const adjacency = new Map(
-      this.nodes.map(id => [id, []])
-    );
-
-    for (const edge of this.edges) {
-      const [a, b] = edge.split(':').map(Number);
-
-      adjacency.get(a).push(b);
-      adjacency.get(b).push(a);
-    }
-
-    return adjacency;
+    return this.createModel().getAdjacency();
   }
 
   getComponentMap() {
-    const adjacency = this.getAdjacency();
-
-    const components = new Map();
-
-    let componentId = 0;
-
-    for (const node of this.nodes) {
-      if (components.has(node)) continue;
-
-      componentId++;
-
-      const stack = [node];
-
-      components.set(node, componentId);
-
-      while (stack.length) {
-        const current = stack.pop();
-
-        for (
-          const neighbor of adjacency.get(current)
-        ) {
-          if (components.has(neighbor)) continue;
-
-          components.set(
-            neighbor,
-            componentId
-          );
-
-          stack.push(neighbor);
-        }
-      }
-    }
-
-    return components;
+    return this.createModel().getComponentMap();
   }
 
   getComponents() {
-    return new Set(
-      this.getComponentMap().values()
-    ).size;
+    return this.createModel().getComponents();
   }
 
   getDensity() {
-    const n = this.nodes.length;
-
-    if (n < 2) return 0;
-
-    return (
-      2 * this.edges.size /
-      (n * (n - 1))
-    );
+    return this.createModel().getDensity();
   }
 
   getStatistics() {
-    const degrees = this.getDegrees();
-
-    const isolated = [...degrees.values()]
-      .filter(degree => degree === 0)
-      .length;
-
-    return {
-      nodes: this.nodes.length,
-      edges: this.edges.size,
-      density: this.getDensity(),
-      components: this.getComponents(),
-      isolated,
-
-      averageDegree: this.nodes.length
-        ? 2 * this.edges.size / this.nodes.length
-        : 0,
-    };
+    return this.createModel().getStatistics();
   }
+
+
 
   getPositions() {
     const positions = new Map();
@@ -1961,6 +1916,11 @@ const SCENARIOS = Object.freeze({
       },
     ],
   },
+  chat: {"title": "Неясное сообщение", "description": "В учебном чате короткий ответ показался резким.", "options": [{"title": "Уточнить смысл", "description": "Спросить, что имелось в виду.", "resultTitle": "Уточнить смысл", "result": "Уточнение снижает риск ошибочной интерпретации.", "tone": "positive"}, {"title": "Отложить обсуждение", "description": "Вернуться к вопросу позже.", "resultTitle": "Отложить обсуждение", "result": "Пауза может помочь, но проблема останется открытой.", "tone": "warning"}, {"title": "Сразу обвинить", "description": "Приписать автору намерение.", "resultTitle": "Сразу обвинить", "result": "Обвинение может усилить напряжение.", "tone": "negative"}]},
+  rumor: {"title": "Непроверенная новость", "description": "В группе появилась новость без источника.", "options": [{"title": "Проверить источник", "description": "Найти первичное сообщение.", "resultTitle": "Проверить источник", "result": "Проверка помогает отличить факт от слуха.", "tone": "positive"}, {"title": "Отложить обсуждение", "description": "Вернуться к вопросу позже.", "resultTitle": "Отложить обсуждение", "result": "Пауза может помочь, но проблема останется открытой.", "tone": "warning"}, {"title": "Переслать всем", "description": "Распространить без проверки.", "resultTitle": "Переслать всем", "result": "Ошибочная информация может распространиться дальше.", "tone": "negative"}]},
+  roles: {"title": "Перегрузка участника", "description": "Один участник выполняет большинство задач.", "options": [{"title": "Пересогласовать задачи", "description": "Обсудить нагрузку.", "resultTitle": "Пересогласовать задачи", "result": "Распределение может стать более справедливым.", "tone": "positive"}, {"title": "Отложить обсуждение", "description": "Вернуться к вопросу позже.", "resultTitle": "Отложить обсуждение", "result": "Пауза может помочь, но проблема останется открытой.", "tone": "warning"}, {"title": "Игнорировать", "description": "Оставить всё как есть.", "resultTitle": "Игнорировать", "result": "Перегрузка может сохраниться.", "tone": "negative"}]},
+  majority: {"title": "Спорное решение", "description": "Большинство выбрало вариант, но есть контраргумент.", "options": [{"title": "Обсудить аргумент", "description": "Проверить его по критериям.", "resultTitle": "Обсудить аргумент", "result": "Группа получает дополнительную информацию.", "tone": "positive"}, {"title": "Отложить обсуждение", "description": "Вернуться к вопросу позже.", "resultTitle": "Отложить обсуждение", "result": "Пауза может помочь, но проблема останется открытой.", "tone": "warning"}, {"title": "Подавить возражение", "description": "Не дать высказаться.", "resultTitle": "Подавить возражение", "result": "Важные данные могут быть потеряны.", "tone": "negative"}]},
+  resource: {"title": "Общий ресурс", "description": "Двум командам нужен один компьютер.", "options": [{"title": "Согласовать график", "description": "Уточнить сроки и потребности.", "resultTitle": "Согласовать график", "result": "График может учесть интересы обеих сторон.", "tone": "positive"}, {"title": "Отложить обсуждение", "description": "Вернуться к вопросу позже.", "resultTitle": "Отложить обсуждение", "result": "Пауза может помочь, но проблема останется открытой.", "tone": "warning"}, {"title": "Занять без обсуждения", "description": "Не учитывать другую команду.", "resultTitle": "Занять без обсуждения", "result": "Конфликт может усилиться.", "tone": "negative"}]},
 });
 
 class InteractionLab {
@@ -2356,6 +2316,21 @@ const QUESTIONS = Object.freeze([
 
     topic: 'Цифровое общество',
   },
+  {"question": "Какое утверждение соответствует понятию «Наблюдение» в теме «Социальное восприятие»?", "options": ["Мы замечаем слова, поступки и контекст.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Мы замечаем слова, поступки и контекст.", "topic": "Социальная психология"},
+  {"question": "Какое утверждение соответствует понятию «Личность» в теме «Атрибуция»?", "options": ["Объяснение через качества человека.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Объяснение через качества человека.", "topic": "Социальная психология"},
+  {"question": "Какое утверждение соответствует понятию «Перспектива» в теме «Эмпатия»?", "options": ["Попытка понять точку зрения другого.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Попытка понять точку зрения другого.", "topic": "Социальная психология"},
+  {"question": "Какое утверждение соответствует понятию «Категория» в теме «Стереотипы»?", "options": ["Групповые признаки упрощают восприятие.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Групповые признаки упрощают восприятие.", "topic": "Социальная психология"},
+  {"question": "Какое утверждение соответствует понятию «Мы» в теме «Групповая идентичность»?", "options": ["Принадлежность может укреплять поддержку.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Принадлежность может укреплять поддержку.", "topic": "Групповая динамика"},
+  {"question": "Какое утверждение соответствует понятию «Нормативное» в теме «Конформизм»?", "options": ["Желание быть принятым группой.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Желание быть принятым группой.", "topic": "Групповая динамика"},
+  {"question": "Какое утверждение соответствует понятию «Задача» в теме «Лидерство»?", "options": ["Организация работы и распределение ресурсов.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Организация работы и распределение ресурсов.", "topic": "Групповая динамика"},
+  {"question": "Какое утверждение соответствует понятию «Идеи» в теме «Групповые решения»?", "options": ["Сначала соберите независимые предложения.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Сначала соберите независимые предложения.", "topic": "Групповая динамика"},
+  {"question": "Какое утверждение соответствует понятию «Текст» в теме «Цифровая коммуникация»?", "options": ["Интонация часто неочевидна.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Интонация часто неочевидна.", "topic": "Цифровое общество"},
+  {"question": "Какое утверждение соответствует понятию «Близкие связи» в теме «Слабые связи»?", "options": ["Часто обеспечивают поддержку.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Часто обеспечивают поддержку.", "topic": "Цифровое общество"},
+  {"question": "Какое утверждение соответствует понятию «Источник» в теме «Распространение информации»?", "options": ["У сообщения есть происхождение.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "У сообщения есть происхождение.", "topic": "Цифровое общество"},
+  {"question": "Какое утверждение соответствует понятию «Согласие» в теме «Цифровые нормы»?", "options": ["Учитывайте разрешение на публикацию чужих данных.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Учитывайте разрешение на публикацию чужих данных.", "topic": "Цифровое общество"},
+  {"question": "Какое утверждение соответствует понятию «Сообщение» в теме «Обратная связь»?", "options": ["Сформулируйте мысль конкретно.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Сформулируйте мысль конкретно.", "topic": "Коммуникация"},
+  {"question": "Какое утверждение соответствует понятию «Язык» в теме «Барьеры общения»?", "options": ["Неизвестные термины и неоднозначность.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "Неизвестные термины и неоднозначность.", "topic": "Коммуникация"},
+  {"question": "Какое утверждение соответствует понятию «Позиция» в теме «Переговоры»?", "options": ["То, чего участник требует.", "Любое поведение определяется только случайностью.", "Контекст никогда не влияет на взаимодействие.", "Мнение большинства всегда является доказательством."], "correct": 0, "explanation": "То, чего участник требует.", "topic": "Коммуникация"},
 ]);
 
 // ============================================================
@@ -2925,6 +2900,7 @@ class NavigationEngine {
     this.helpPanel = byId('help-panel');
 
     this.search = byId('slide-search');
+    this.chapterFilter = byId('chapter-filter');
 
     this.currentIndex = 0;
 
@@ -3000,6 +2976,7 @@ class NavigationEngine {
       this.menuEntries.push({
         button,
         chapterElement,
+        chapter,
 
         searchText: normalizeText(
           `${index + 1} ${pad(index + 1)} ` +
@@ -3009,6 +2986,13 @@ class NavigationEngine {
     });
 
     this.menu.replaceChildren(fragment);
+    if (this.chapterFilter) {
+      const chapters = [...new Set(this.menuEntries.map(entry => entry.chapter))];
+      this.chapterFilter.replaceChildren(new Option('Все разделы', ''));
+      for (const chapter of chapters) {
+        this.chapterFilter.add(new Option(chapter, chapter));
+      }
+    }
   }
 
   filterMenu(query) {
@@ -3023,7 +3007,8 @@ class NavigationEngine {
     let visibleCount = 0;
 
     for (const entry of this.menuEntries) {
-      const visible = terms.every(term =>
+      const selectedChapter = this.chapterFilter?.value || '';
+      const visible = (!selectedChapter || entry.chapter === selectedChapter) && terms.every(term =>
         entry.searchText.includes(term)
       );
 
@@ -3044,6 +3029,7 @@ class NavigationEngine {
           !visibleChapters.has(chapter);
       });
 
+    setText('search-count', `Найдено: ${visibleCount} из ${this.menuEntries.length}`);
     const empty = byId('search-empty');
 
     if (empty) {
@@ -3072,6 +3058,7 @@ class NavigationEngine {
       this.search.value = '';
     }
 
+    if (this.chapterFilter) this.chapterFilter.value = '';
     this.filterMenu('');
 
     this.navigationPanel.showModal();
@@ -3383,6 +3370,10 @@ class NavigationEngine {
       this.closeMenu();
 
       this.goTo(index);
+    });
+
+    this.chapterFilter?.addEventListener('change', () => {
+      this.filterMenu(this.search?.value || '');
     });
 
     this.search?.addEventListener(
@@ -3936,7 +3927,7 @@ async function bootstrap() {
   }
 
   $$('.brand .version').forEach(element => {
-    element.textContent = 'V2.0';
+    element.textContent = 'V3.0';
   });
 
   sound.updateUI();
@@ -3970,6 +3961,10 @@ async function bootstrap() {
 
   const network = new SocialNetworkLab();
 
+  const science = createLiveScienceAPI(
+  () => network.createModel()
+  );
+  initLaboratory(network, science);
   const interaction = new InteractionLab();
 
   const quiz = new QuizEngine();
@@ -3977,6 +3972,12 @@ async function bootstrap() {
   const navigation = new NavigationEngine(deck);
 
   await deck.initialize();
+  initMotionEffects(deck, {
+    lowPower: ambient.lowPower
+  });
+  initExperienceEffects(deck, {
+    lowPower: ambient.lowPower
+  });
 
   navigation.ready = true;
 
@@ -3990,6 +3991,7 @@ async function bootstrap() {
     new PerformanceManager(deck);
 
   ambient.start();
+  initLivingEffects(deck, ambient);
 
   const diagnostics = () => {
     const result = {
@@ -4034,6 +4036,7 @@ async function bootstrap() {
     levels,
     theories,
     network,
+    science,
     interaction,
     quiz,
     navigation,
