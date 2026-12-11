@@ -2,6 +2,7 @@
 import Reveal from 'reveal.js';
 
 import { SocialNetworkModel } from './models/social-network.js';
+import { createLiveScienceAPI } from './core/live-science-api.js';
 import 'reveal.js/reset.css';
 import 'reveal.js/reveal.css';
 import '../css/style.css';
@@ -3909,6 +3910,9 @@ async function bootstrap() {
 
   const network = new SocialNetworkLab();
 
+  const science = createLiveScienceAPI(
+  () => network.createModel()
+  );
   const interaction = new InteractionLab();
 
   const quiz = new QuizEngine();
@@ -3973,6 +3977,7 @@ async function bootstrap() {
     levels,
     theories,
     network,
+    science,
     interaction,
     quiz,
     navigation,
