@@ -1,0 +1,15 @@
+@media screen {
+  #network-simulator .lab-toolbar {display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding:12px;border:1px solid var(--border);border-radius:14px;background:#101a30;}
+  #network-simulator .lab-toolbar label {display:grid;gap:5px;font-size:15px;color:var(--text-secondary);}
+  #network-simulator .lab-toolbar :is(select,button) {font:inherit;font-size:17px;color:var(--text);background:#202d48;border:1px solid #6476a0;border-radius:8px;padding:8px 12px;min-height:40px;}
+  #network-simulator .lab-toolbar :focus-visible {outline:3px solid #67e8f9;outline-offset:2px;}
+  #network-simulator .lab-toolbar select:disabled {opacity:.5;}
+  #network-simulator .lab-analysis {font-size:18px;color:#c7d2fe;margin:0;min-height:1.5em;}
+  #network-simulator .simulator-stage {min-height:340px;}
+  #network-simulator .lab-colored {opacity:1!important;}
+  #social-network-nodes .lab-colored circle {fill:color-mix(in srgb,var(--lab-color) 24%,#101827);stroke:var(--lab-color);}
+  #network-simulator .lab-highlight {opacity:1!important;}
+  #social-network-nodes .lab-highlight circle {stroke:#67e8f9!important;fill:#164e63;stroke-width:4!important;}
+  #social-network-edges .lab-highlight {stroke:#67e8f9;stroke-width:5!important;stroke-opacity:1;animation:none!important;}
+  #network-simulator .lab-muted {opacity:.18!important;}
+}

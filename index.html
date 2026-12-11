@@ -1684,6 +1684,29 @@
           <div class="eyebrow">05 / SOCIAL NETWORK LAB</div>
           <h2>Как формируются <span class="gradient-text">социальные сети?</span></h2>
 
+          <div class="lab-toolbar">
+            <label>Модель сети
+              <select id="lab-preset">
+                <option value="star">Звезда</option>
+                <option value="chain">Цепочка</option>
+                <option value="ring">Кольцо</option>
+                <option value="groups">Две группы</option>
+                <option value="complete">Полная сеть</option>
+              </select>
+            </label>
+            <button type="button" id="lab-load">Загрузить модель</button>
+            <label>Режим
+              <select id="lab-mode">
+                <option value="normal">Связи</option>
+                <option value="degree">Центральность</option>
+                <option value="groups">Компоненты</option>
+                <option value="path">Кратчайший путь</option>
+              </select>
+            </label>
+            <label>От <select id="lab-from"></select></label>
+            <label>До <select id="lab-to"></select></label>
+          </div>
+          <p id="lab-analysis" class="lab-analysis" role="status"></p>
           <div class="simulator-layout">
             <div class="simulator-stage">
               <svg id="social-network-svg"

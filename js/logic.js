@@ -11,6 +11,8 @@ import '../css/motion.css';
 import { initMotionEffects } from './effects/motion.js';
 import '../css/experience.css';
 import '../css/cinematic.css';
+import '../css/laboratory.css';
+import { initLaboratory } from './effects/laboratory.js';
 import { initExperienceEffects } from './effects/experience.js';
 
 // ============================================================
@@ -3919,6 +3921,7 @@ async function bootstrap() {
   const science = createLiveScienceAPI(
   () => network.createModel()
   );
+  initLaboratory(network, science);
   const interaction = new InteractionLab();
 
   const quiz = new QuizEngine();
