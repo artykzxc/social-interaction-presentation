@@ -7,6 +7,8 @@ import 'reveal.js/reset.css';
 import 'reveal.js/reveal.css';
 import '../css/style.css';
 import '../css/premium.css';
+import '../css/motion.css';
+import { initMotionEffects } from './effects/motion.js';
 
 // ============================================================
 // SOCIAL NEXUS — INTERACTIVE ENGINE 2.0
@@ -3921,7 +3923,9 @@ async function bootstrap() {
   const navigation = new NavigationEngine(deck);
 
   await deck.initialize();
-
+  initMotionEffects(deck, {
+    lowPower: ambient.lowPower
+  });
   navigation.ready = true;
 
   navigation.update(null, false);

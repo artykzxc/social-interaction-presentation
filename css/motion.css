@@ -1,0 +1,109 @@
+/* =====================================================
+   SOCIAL NEXUS — MOTION & LIGHTING 3.0
+   Cycle 02
+   ===================================================== */
+
+@media screen {
+
+  .motion-ready .motion-lit {
+    background-image:
+      radial-gradient(
+        ellipse at var(--light-x, 50%) var(--light-y, 50%),
+        color-mix(in srgb, var(--accent, #818cf8) 22%, transparent),
+        transparent 72%
+      ),
+      linear-gradient(145deg, #1a2740, #0c1425);
+
+    border-color:
+      color-mix(in srgb, var(--accent, #818cf8) 65%, transparent);
+
+    box-shadow:
+      0 12px 32px #0004,
+      0 0 24px color-mix(
+        in srgb,
+        var(--accent, #818cf8) 16%,
+        transparent
+      ),
+      inset 0 1px 0 #ffffff18;
+  }
+
+  .motion-ready .motion-ripple {
+    animation: nexus-ripple 550ms ease-out;
+  }
+
+  .motion-ready:not(.motion-lite)
+  .reveal:not(.overview)
+  .present #social-network-edges :is(line, path) {
+    animation: nexus-edge-breathe 3s ease-in-out infinite;
+  }
+
+  .motion-ready:not(.motion-lite)
+  .reveal:not(.overview)
+  .present #social-network-edges :is(line, path):nth-child(2n) {
+    animation-delay: -1.5s;
+  }
+
+  .motion-ready .present #social-network-nodes circle:hover {
+    filter: drop-shadow(0 0 7px #818cf8);
+  }
+
+  .motion-ready .present .metric strong {
+    transition: color 250ms ease, text-shadow 250ms ease;
+  }
+
+  .motion-ready .present .metric:hover strong {
+    color: var(--accent, #a5b4fc);
+    text-shadow: 0 0 18px currentColor;
+  }
+
+  .motion-lite .motion-lit {
+    box-shadow: inset 0 1px 0 #ffffff18;
+  }
+}
+
+@keyframes nexus-ripple {
+  0% {
+    background-image: radial-gradient(
+      circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+      #ffffff66,
+      transparent 10%
+    );
+  }
+
+  45% {
+    background-image: radial-gradient(
+      circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+      #ffffff22,
+      transparent 65%
+    );
+  }
+
+  100% {
+    background-image: radial-gradient(
+      circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+      transparent,
+      transparent
+    );
+  }
+}
+
+@keyframes nexus-edge-breathe {
+  0%, 100% {
+    stroke-opacity: .55;
+  }
+
+  50% {
+    stroke-opacity: .95;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .motion-ready .motion-ripple,
+  .motion-ready .present #social-network-edges :is(line, path) {
+    animation: none !important;
+  }
+
+  .motion-ready .motion-lit {
+    box-shadow: none;
+  }
+}
