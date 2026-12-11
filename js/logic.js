@@ -9,6 +9,8 @@ import '../css/style.css';
 import '../css/premium.css';
 import '../css/motion.css';
 import { initMotionEffects } from './effects/motion.js';
+import '../css/experience.css';
+import { initExperienceEffects } from './effects/experience.js';
 
 // ============================================================
 // SOCIAL NEXUS — INTERACTIVE ENGINE 2.0
@@ -3926,6 +3928,10 @@ async function bootstrap() {
   initMotionEffects(deck, {
     lowPower: ambient.lowPower
   });
+  initExperienceEffects(deck, {
+    lowPower: ambient.lowPower
+  });
+
   navigation.ready = true;
 
   navigation.update(null, false);

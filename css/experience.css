@@ -1,0 +1,193 @@
+/* =====================================================
+   SOCIAL NEXUS — INTERACTIVE EXPERIENCE 3.0
+   Cycle 03
+   ===================================================== */
+
+@media screen {
+
+  .experience-ready .glass-card {
+    transform-style: preserve-3d;
+    transition:
+      transform 260ms cubic-bezier(.2,.75,.25,1),
+      border-color 250ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .experience-ready:not(.experience-lite)
+  .reveal:not(.overview)
+  .present .glass-card.experience-tilt {
+    transform:
+      perspective(1000px)
+      translateY(-3px)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+  }
+
+  .experience-ready .card-index {
+    transition:
+      color 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .experience-ready .glass-card:hover .card-index {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 18px color-mix(
+        in srgb,
+        var(--accent) 30%,
+        transparent
+      );
+  }
+
+  .experience-ready .metric {
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .experience-ready .metric:hover {
+    box-shadow:
+      inset 0 1px 0 #ffffff18,
+      0 0 24px color-mix(
+        in srgb,
+        var(--accent) 14%,
+        transparent
+      );
+  }
+
+  .experience-ready .primary-button {
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+
+    transition:
+      background-position 450ms ease,
+      box-shadow 250ms ease,
+      transform 200ms ease;
+  }
+
+  .experience-ready .primary-button:hover:not(:disabled) {
+    background-position: 100% 50%;
+    box-shadow:
+      0 8px 28px #6366f155,
+      inset 0 1px 0 #ffffff33;
+  }
+
+  .experience-ready .primary-button:active:not(:disabled) {
+    scale: .97;
+  }
+
+  /* Quiz feedback */
+
+  .experience-ready .quiz-options button[data-state="correct"],
+  .experience-ready .quiz-options button.is-correct,
+  .experience-ready .quiz-options button.correct {
+    border-color: #34d399;
+    box-shadow:
+      inset 4px 0 #34d399,
+      0 0 24px #34d39920;
+    animation: experience-correct 420ms ease-out;
+  }
+
+  .experience-ready .quiz-options button[data-state="incorrect"],
+  .experience-ready .quiz-options button.is-incorrect,
+  .experience-ready .quiz-options button.incorrect {
+    border-color: #fb7185;
+    box-shadow:
+      inset 4px 0 #fb7185,
+      0 0 18px #fb718518;
+    animation: experience-incorrect 320ms ease-out;
+  }
+
+  /* Interactive selection */
+
+  .experience-ready .reveal .present button[aria-pressed="true"] {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .experience-ready .reveal .present button:focus-visible {
+    outline: 3px solid var(--accent, #a5b4fc);
+    outline-offset: 4px;
+  }
+}
+
+@keyframes experience-correct {
+  0% {
+    scale: 1;
+  }
+
+  45% {
+    scale: 1.015;
+    box-shadow:
+      inset 4px 0 #34d399,
+      0 0 32px #34d39945;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes experience-incorrect {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  25% {
+    translate: -3px 0;
+  }
+
+  75% {
+    translate: 3px 0;
+  }
+}
+
+@keyframes experience-panel-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  .experience-ready
+  .reveal:not(.overview)
+  .present :is(
+    .definition-panel,
+    .feature-panel,
+    .insight-panel,
+    .example-panel
+  ) {
+    animation:
+      experience-panel-enter
+      450ms
+      cubic-bezier(.2,.75,.25,1)
+      backwards;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+  .experience-ready .glass-card,
+  .experience-ready .metric,
+  .experience-ready .primary-button,
+  .experience-ready .card-index {
+    transition: none;
+  }
+
+  .experience-ready .quiz-options button {
+    animation: none !important;
+  }
+
+  .experience-ready .primary-button:active {
+    scale: 1;
+  }
+}
