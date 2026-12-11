@@ -10,6 +10,7 @@ import '../css/premium.css';
 import '../css/motion.css';
 import { initMotionEffects } from './effects/motion.js';
 import '../css/experience.css';
+import '../css/cinematic.css';
 import { initExperienceEffects } from './effects/experience.js';
 
 // ============================================================
