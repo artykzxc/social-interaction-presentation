@@ -13,6 +13,8 @@ import '../css/experience.css';
 import '../css/cinematic.css';
 import '../css/laboratory.css';
 import '../css/responsive.css';
+import '../css/living.css';
+import { initLivingEffects } from './effects/living.js';
 import { initLaboratory } from './effects/laboratory.js';
 import { initExperienceEffects } from './effects/experience.js';
 
@@ -3990,6 +3992,7 @@ async function bootstrap() {
     new PerformanceManager(deck);
 
   ambient.start();
+  initLivingEffects(deck, ambient);
 
   const diagnostics = () => {
     const result = {

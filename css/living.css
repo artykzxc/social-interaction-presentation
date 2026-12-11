@@ -1,0 +1,42 @@
+/* Cycle 08 — living interface. Motion is decorative, never required for reading. */
+@media screen {
+  @keyframes living-drift { from { translate: -12px -8px; } to { translate: 36px 24px; } }
+  @keyframes living-glow { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+  @keyframes living-sweep { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+  @keyframes living-signal { to { stroke-dashoffset: -80; } }
+  @keyframes living-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+  @keyframes living-panel { from { opacity: .3; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  .living-active:not(.motion-lite) .ambient-orb { animation: living-drift 14s ease-in-out infinite alternate; }
+  .living-active .orb-two { animation-delay: -5s; }
+  .living-active .orb-three { animation-delay: -9s; }
+  .living-active .status-dot { animation: living-glow 3s ease-in-out infinite; }
+  .living-active .reveal .present .gradient-text {
+    background-image: linear-gradient(110deg,var(--accent),#e0f2fe,var(--accent));
+    background-size: 200% 100%; animation: living-sweep 9s linear infinite;
+  }
+  .living-active:not(.motion-lite) #intro.present .hero-visual { animation: living-float 7s ease-in-out infinite; }
+  .living-active #intro.present .living-signal { stroke-dasharray: 5 75; animation: living-signal 3s linear infinite; }
+  .living-active #intro.present .living-signal:nth-child(2) { animation-delay: -1.5s; }
+  .living-active .reveal .present .primary-button { background-size: 200% 100%; animation: living-sweep 8s linear infinite; }
+  .living-active .progress-fill { background-size: 200% 100%; animation: living-sweep 6s linear infinite; }
+  .living-active #network-simulator.present #social-network-edges .lab-highlight {
+    stroke-dasharray: 12 7; animation: living-signal 2s linear infinite !important;
+  }
+  .living-active #network-simulator.present #social-network-nodes [aria-pressed="true"] circle { animation: living-glow 2s ease-in-out infinite; }
+  .living-active :is(#navigation-panel,#help-panel)[open] { animation: living-panel 280ms ease-out; }
+  .living-off :is(.ambient-background,.reveal,.app-header,.app-footer) *,
+  .living-off :is(.ambient-background,.reveal,.app-header,.app-footer) *::before,
+  .living-off :is(.ambient-background,.reveal,.app-header,.app-footer) *::after { animation: none !important; transition-duration: 0s !important; }
+  #living-toggle[aria-pressed="true"] { color: #a5f3fc; border-color: #67e8f9; }
+  #living-toggle:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .living-active .reveal *, .living-active .ambient-background * { animation: none !important; }
+}
+@media screen and (prefers-contrast: more) {
+  .living-active .reveal .present .gradient-text { background: none; -webkit-text-fill-color: currentColor; animation: none; }
+}
+@media screen {
+  .living-signal { visibility: hidden; }
+  .living-active #intro.present .living-signal { visibility: visible; }
+}

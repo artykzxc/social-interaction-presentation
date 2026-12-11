@@ -60,6 +60,9 @@
         <span aria-hidden="true">⛶</span>
       </button>
 
+      <button type="button" id="living-toggle" aria-pressed="true"
+              title="Визуальные эффекты" aria-label="Визуальные эффекты">✦</button>
+
       <button type="button" data-action="help"
               title="Справка по управлению" aria-label="Справка по управлению">?</button>
     </nav>
@@ -127,6 +130,11 @@
                 <path d="M300 300 L300 520 M300 300 L110 410"/>
                 <path d="M300 300 L110 190 M110 190 L490 410"/>
                 <path d="M490 190 L110 410 M300 80 L300 520"/>
+              </g>
+
+              <g aria-hidden="true" fill="none" stroke="#67e8f9" stroke-width="5" stroke-linecap="round" pointer-events="none">
+                <path class="living-signal" d="M300 300 L300 80 L490 190 L300 300"/>
+                <path class="living-signal" d="M300 300 L110 410 L300 520 L300 300"/>
               </g>
 
               <g class="network-nodes">
