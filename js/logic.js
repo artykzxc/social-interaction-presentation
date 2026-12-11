@@ -45,7 +45,7 @@ const motionPreference = window.matchMedia(
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const CONFIG = Object.freeze({
-  version: '2.0.0',
+  version: '3.0.0',
   width: 1920,
   height: 1080,
   maxNetworkNodes: 16,
@@ -3927,7 +3927,7 @@ async function bootstrap() {
   }
 
   $$('.brand .version').forEach(element => {
-    element.textContent = 'V2.0';
+    element.textContent = 'V3.0';
   });
 
   sound.updateUI();

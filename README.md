@@ -1,123 +1,150 @@
 # ◈ SOCIAL NEXUS
 
-### Social Interaction — Premium Interactive Presentation
+## V3.0 — AURORA EDITION
 
-![Version](https://img.shields.io/badge/version-2.0.0-818cf8?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-3.0.0-818cf8?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-139%20passed-34d399?style=for-the-badge)
 ![Reveal.js](https://img.shields.io/badge/Reveal.js-6.0.2-f59e0b?style=for-the-badge)
 ![Vite](https://img.shields.io/badge/Vite-8.4.2-a855f7?style=for-the-badge)
-![Status](https://img.shields.io/badge/status-release_ready-34d399?style=for-the-badge)
+
+> Education × Technology × Interactive Experience
 
 ## О проекте
 
-**Social Nexus** — интерактивная образовательная веб-презентация
-на тему «Социальное взаимодействие» по дисциплине «Социология».
+Social Nexus — интерактивная образовательная
+веб-презентация по дисциплине «Социология».
 
-Проект объединяет академический материал, современный веб-дизайн,
-интерактивные симуляции и инструменты проверки знаний.
+Тема: «Социальное взаимодействие».
 
-## Содержание
+Проект объединяет академическое содержание,
+интерактивные лаборатории, научные алгоритмы
+и современную систему визуальных эффектов.
 
-- Понятие социального взаимодействия
-- Структура и механизмы взаимодействия
-- Уровни и формы взаимодействия
-- Сотрудничество, конкуренция и конфликт
-- Компромисс и адаптация
-- Социологические теории
-- Социальные нормы, статусы и роли
-- Взаимодействие в цифровом обществе
-- Практические задания
-- Интерактивное тестирование
+## Live Demo
+
+https://artykzxc.github.io/social-interaction-presentation/
+
+## Aurora Edition
+
+- Непрерывное движение фонового освещения
+- Переливающиеся заголовки
+- Пульсирующие индикаторы модулей
+- Динамическое сияние границ
+- Плавные переходы между слайдами
+- Интерактивная подсветка
+- Анимированные социальные сети
+- Переключатель дополнительных эффектов
+- Поддержка prefers-reduced-motion
 
 ## Возможности
 
-- 32 образовательных слайда
-- 32 заметки докладчика
-- Premium Glassmorphism Design
-- Анимированный сетевой фон
-- Интерактивный симулятор социальных связей
-- Исследователь социологических теорий
-- Симулятор социальных ситуаций
-- Тестирование знаний
-- Навигация по разделам
-- Поиск по слайдам
-- Полноэкранный режим
-- Звуковое сопровождение
-- Управление с клавиатуры
-- Поддержка prefers-reduced-motion
+| Компонент | Количество |
+|---|---:|
+| Образовательные слайды | 48 |
+| Заметки докладчика | 48 |
+| Теоретические подходы | 10 |
+| Практические сценарии | 8 |
+| Вопросы викторины | 25 |
+| Автоматические тесты | 139 |
 
-## Технологии
+## Образовательные модули
 
-| Technology | Version |
-|---|---|
-| HTML | HTML5 |
-| CSS | CSS3 |
-| JavaScript | ES Modules |
-| Reveal.js | 6.0.2 |
-| Vite | 8.4.2 |
-| Node.js | 22.12+ или 24+ |
-| Deployment | GitHub Pages (planned) |
+- Введение и фундаментальные понятия
+- Формы и уровни социального взаимодействия
+- Социологические теории
+- Социальные нормы и роли
+- Социальная психология
+- Групповая динамика
+- Цифровое общество
+- Коммуникация и конфликты
+- Практические лаборатории
+- Проверка знаний
 
-## Архитектура
+## Scientific Engine
 
-```text
-social-interaction-presentation/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-├── assets/
-│   ├── fonts/
-│   ├── icons/
-│   └── images/
-├── css/
-│   └── style.css
-├── js/
-│   └── logic.js
-├── index.html
-├── vite.config.js
-├── package.json
-├── package-lock.json
-├── .gitignore
-└── README.md
-```
+Научный движок включает:
 
-## Локальный запуск
+- Breadth-first search
+- Shortest path algorithms
+- Degree centrality
+- Closeness centrality
+- Harmonic centrality
+- Betweenness centrality
+- Clustering coefficient
+- Network transitivity
+- Connected components
+- Network diameter and radius
+- Network efficiency
+- Bridges and articulation points
+- Network robustness analysis
 
-Установка зависимостей:
+## Architecture
 
-```bash
-npm ci
-```
+    social-interaction-presentation/
+    ├── .github/workflows/
+    ├── css/
+    │   ├── style.css
+    │   ├── premium.css
+    │   ├── motion.css
+    │   ├── experience.css
+    │   ├── cinematic.css
+    │   ├── laboratory.css
+    │   ├── responsive.css
+    │   └── living.css
+    ├── js/
+    │   ├── algorithms/
+    │   ├── core/
+    │   ├── effects/
+    │   ├── engines/
+    │   ├── models/
+    │   └── logic.js
+    ├── tests/
+    ├── index.html
+    ├── package.json
+    ├── package-lock.json
+    └── vite.config.js
 
-Запуск development-сервера:
+## Technology Stack
 
-```bash
-npm run dev
-```
+- HTML5
+- CSS3
+- JavaScript ES Modules
+- Reveal.js
+- Vite
+- SVG
+- Canvas API
+- Web Animations API
+- Web Audio API
+- GitHub Actions
+- GitHub Pages
 
-Открыть в браузере:
+## Local Development
+
+Требуется Node.js 22.12+ или 24+.
+
+    npm ci
+    npm run dev
 
 http://127.0.0.1:5173/
 
+## Testing
+
+    npm test
+    npm run check
+
 ## Production Build
 
-```bash
-npm run build
-npm run preview
-```
-
-Результат сборки сохраняется в директории `dist/`.
-
-Preview:
+    npm run build
+    npm run preview
 
 http://127.0.0.1:4173/
 
-## Управление
+## Keyboard Controls
 
 | Клавиша | Действие |
 |---|---|
-| ← / → | Переключение слайдов |
-| Home | Первый слайд |
-| End | Последний слайд |
+| Left / Right | Переключение слайдов |
+| Home / End | Первый / последний слайд |
 | M | Содержание |
 | U | Звук |
 | F | Полноэкранный режим |
@@ -126,45 +153,40 @@ http://127.0.0.1:4173/
 | ? | Справка |
 | Esc | Закрытие панели |
 
-## Статистика релиза
+## Deployment
 
-| Metric | Value |
-|---|---:|
-| Slides | 32 |
-| Speaker Notes | 32 |
-| HTML Lines | 2 186 |
-| CSS Lines | 2 791 |
-| JavaScript Lines | 4 103 |
-| Total Source Lines | 9 080 |
-| Production Size | 372 KB |
-| Gzip Assets | 88.01 KB |
+GitHub Actions автоматически проверяет JavaScript,
+запускает тесты, выполняет production-сборку
+и публикует проект на GitHub Pages.
 
-## Version History
+## Release History
+
+### v3.0.0 — Aurora Edition
+
+- Расширение до 48 слайдов
+- Независимый научный движок
+- 139 автоматических тестов
+- Social Network Laboratory 3.0
+- Расширенные теории и сценарии
+- Smart Navigation
+- Responsive UI
+- Living Interface
+- Fluid Motion
+- Aurora visual effects
 
 ### v2.0.0 — Premium Edition
 
-- Улучшенное академическое содержание
-- Обновлённая визуальная система
-- Расширенная интерактивная механика
-- Улучшенные анимации
-- Оптимизация интерфейса
-- Улучшение навигации
-- Оптимизация производительности
+- Premium Glassmorphism
+- Интерактивные симуляции
+- Улучшенная навигация
 
 ### v1.0.0 — Initial Edition
 
-- Базовая архитектура
-- 32 образовательных слайда
-- Интерактивные модули
-- Первоначальная система дизайна
-
-## Назначение
-
-Проект разработан в образовательных целях
-для изучения дисциплины «Социология».
+- Базовая презентация
+- Первоначальная визуальная система
 
 ---
 
-**SOCIAL NEXUS · V2.0 PREMIUM EDITION**
+**SOCIAL NEXUS — AURORA EDITION**
 
-Education × Technology × Interactive Experience
+Designed for learning. Built for exploration.
