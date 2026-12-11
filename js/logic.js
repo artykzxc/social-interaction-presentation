@@ -12,6 +12,7 @@ import { initMotionEffects } from './effects/motion.js';
 import '../css/experience.css';
 import '../css/cinematic.css';
 import '../css/laboratory.css';
+import '../css/responsive.css';
 import { initLaboratory } from './effects/laboratory.js';
 import { initExperienceEffects } from './effects/experience.js';
 
@@ -2898,6 +2899,7 @@ class NavigationEngine {
     this.helpPanel = byId('help-panel');
 
     this.search = byId('slide-search');
+    this.chapterFilter = byId('chapter-filter');
 
     this.currentIndex = 0;
 
@@ -2973,6 +2975,7 @@ class NavigationEngine {
       this.menuEntries.push({
         button,
         chapterElement,
+        chapter,
 
         searchText: normalizeText(
           `${index + 1} ${pad(index + 1)} ` +
@@ -2982,6 +2985,13 @@ class NavigationEngine {
     });
 
     this.menu.replaceChildren(fragment);
+    if (this.chapterFilter) {
+      const chapters = [...new Set(this.menuEntries.map(entry => entry.chapter))];
+      this.chapterFilter.replaceChildren(new Option('Все разделы', ''));
+      for (const chapter of chapters) {
+        this.chapterFilter.add(new Option(chapter, chapter));
+      }
+    }
   }
 
   filterMenu(query) {
@@ -2996,7 +3006,8 @@ class NavigationEngine {
     let visibleCount = 0;
 
     for (const entry of this.menuEntries) {
-      const visible = terms.every(term =>
+      const selectedChapter = this.chapterFilter?.value || '';
+      const visible = (!selectedChapter || entry.chapter === selectedChapter) && terms.every(term =>
         entry.searchText.includes(term)
       );
 
@@ -3017,6 +3028,7 @@ class NavigationEngine {
           !visibleChapters.has(chapter);
       });
 
+    setText('search-count', `Найдено: ${visibleCount} из ${this.menuEntries.length}`);
     const empty = byId('search-empty');
 
     if (empty) {
@@ -3045,6 +3057,7 @@ class NavigationEngine {
       this.search.value = '';
     }
 
+    if (this.chapterFilter) this.chapterFilter.value = '';
     this.filterMenu('');
 
     this.navigationPanel.showModal();
@@ -3356,6 +3369,10 @@ class NavigationEngine {
       this.closeMenu();
 
       this.goTo(index);
+    });
+
+    this.chapterFilter?.addEventListener('change', () => {
+      this.filterMenu(this.search?.value || '');
     });
 
     this.search?.addEventListener(

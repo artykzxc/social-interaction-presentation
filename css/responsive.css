@@ -1,0 +1,33 @@
+/* Cycle 07 — navigation and compact layouts */
+@media screen {
+  #navigation-panel[open] { display: flex; flex-direction: column; overflow: hidden; }
+  #navigation-panel .panel-header, #navigation-panel .navigation-search,
+  .navigation-filters { flex-shrink: 0; }
+  #navigation-panel #slide-menu { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 5px 8px; }
+  #slide-menu [hidden], #search-empty[hidden] { display: none !important; }
+  .navigation-filters { display: grid; gap: 7px; margin-bottom: 12px; }
+  .navigation-filters label, #search-count { color: var(--muted); font-size: 12px; }
+  #chapter-filter { width: 100%; min-height: 44px; padding: 8px 12px; color: var(--text); background: #080e1a; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+  #search-count { margin: 0; font-variant-numeric: tabular-nums; }
+  #slide-menu button { min-height: 44px; flex-shrink: 0; }
+  #slide-menu .menu-chapter { flex-shrink: 0; }
+  #navigation-panel :focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+  #theory-explorer .interactive-tabs, #interaction-lab .interactive-tabs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; }
+  #interaction-lab .interactive-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #theory-explorer .interactive-tabs button, #interaction-lab .interactive-tabs button { padding: 12px 8px; font-size: 21px; overflow-wrap: anywhere; }
+  .slide-shell { overscroll-behavior: contain; }
+  #network-simulator .lab-toolbar > label { min-width: 0; }
+  #network-simulator .lab-toolbar select { max-width: 100%; }
+}
+@media screen and (max-width: 650px) {
+  #navigation-panel { width: calc(100vw - 16px); max-height: calc(100dvh - 24px); padding: 14px; }
+  #navigation-panel .panel-header { margin-bottom: 12px; }
+  #navigation-panel .navigation-search { margin-bottom: 10px; }
+  #slide-search, #chapter-filter { font-size: 16px; }
+  .toolbar button, .slide-navigation button { min-width: 44px; min-height: 44px; }
+  .app-header .brand-name { display: none; }
+  .app-footer .presentation-progress { min-width: 0; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  #navigation-panel[open] { animation: none; }
+}
