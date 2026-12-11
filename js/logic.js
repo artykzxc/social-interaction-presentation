@@ -6,6 +6,7 @@ import { createLiveScienceAPI } from './core/live-science-api.js';
 import 'reveal.js/reset.css';
 import 'reveal.js/reveal.css';
 import '../css/style.css';
+import '../css/premium.css';
 
 // ============================================================
 // SOCIAL NEXUS — INTERACTIVE ENGINE 2.0
