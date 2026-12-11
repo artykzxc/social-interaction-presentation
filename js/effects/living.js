@@ -33,8 +33,8 @@ export function initLivingEffects(deck, ambient) {
     if (!slide) return;
     const cards = [...slide.querySelectorAll('.glass-card, .structure-item, .metric, .summary-item')].slice(0, 12);
     cards.forEach((card, i) => play(card, [
-      {opacity: .35, translate: '0 12px'}, {opacity: 1, translate: '0 0'}
-    ], {duration: 440, delay: i * 45, easing: 'cubic-bezier(.22,1,.36,1)'}));
+      {opacity: .72}, {opacity: 1}
+    ], {duration: 780, delay: i * 25, easing: 'cubic-bezier(.22,1,.36,1)'}));
   }
   control.addEventListener('click', () => {
     enabled = !enabled;
@@ -49,7 +49,7 @@ export function initLivingEffects(deck, ambient) {
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.disabled || button === control) return;
-    play(button, [{scale: '1'}, {scale: '.96'}, {scale: '1'}], {duration: 240, easing: 'ease-out'});
+    play(button, [{opacity: 1}, {opacity: .86}, {opacity: 1}], {duration: 360, easing: 'ease-out'});
   });
   const outputs = ['theory-output', 'scenario-result', 'quiz-feedback'];
   for (const id of outputs) {

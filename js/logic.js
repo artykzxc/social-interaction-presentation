@@ -181,6 +181,7 @@ function animateElement(
   if (
     !element ||
     motionPreference.matches ||
+    document.documentElement.classList.contains('living-off') ||
     typeof element.animate !== 'function'
   ) {
     return;
@@ -191,16 +192,14 @@ function animateElement(
   const animation = element.animate(
     [
       {
-        opacity: 0.5,
-        transform: `translateY(${distance}px)`,
+        opacity: 0.78,
       },
       {
         opacity: 1,
-        transform: 'translateY(0)',
       },
     ],
     {
-      duration,
+      duration: Math.max(duration, 420),
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     }
   );
