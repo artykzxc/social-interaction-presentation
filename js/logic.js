@@ -1,6 +1,7 @@
 
 import Reveal from 'reveal.js';
 
+import { SocialNetworkModel } from './models/social-network.js';
 import 'reveal.js/reset.css';
 import 'reveal.js/reveal.css';
 import '../css/style.css';
@@ -1368,109 +1369,47 @@ class SocialNetworkLab {
     sound.play();
   }
 
-  getDegrees() {
-    const degrees = new Map(
-      this.nodes.map(id => [id, 0])
+
+  /**
+   * Creates an independent scientific model
+   * from the current laboratory state.
+   */
+  createModel() {
+    const edges = [...this.edges].map(
+      edge => edge.split(':').map(Number)
     );
 
-    for (const edge of this.edges) {
-      const [a, b] = edge.split(':').map(Number);
+    return new SocialNetworkModel(
+      this.nodes,
+      edges
+    );
+  }
 
-      degrees.set(a, degrees.get(a) + 1);
-      degrees.set(b, degrees.get(b) + 1);
-    }
-
-    return degrees;
+  getDegrees() {
+    return this.createModel().getDegrees();
   }
 
   getAdjacency() {
-    const adjacency = new Map(
-      this.nodes.map(id => [id, []])
-    );
-
-    for (const edge of this.edges) {
-      const [a, b] = edge.split(':').map(Number);
-
-      adjacency.get(a).push(b);
-      adjacency.get(b).push(a);
-    }
-
-    return adjacency;
+    return this.createModel().getAdjacency();
   }
 
   getComponentMap() {
-    const adjacency = this.getAdjacency();
-
-    const components = new Map();
-
-    let componentId = 0;
-
-    for (const node of this.nodes) {
-      if (components.has(node)) continue;
-
-      componentId++;
-
-      const stack = [node];
-
-      components.set(node, componentId);
-
-      while (stack.length) {
-        const current = stack.pop();
-
-        for (
-          const neighbor of adjacency.get(current)
-        ) {
-          if (components.has(neighbor)) continue;
-
-          components.set(
-            neighbor,
-            componentId
-          );
-
-          stack.push(neighbor);
-        }
-      }
-    }
-
-    return components;
+    return this.createModel().getComponentMap();
   }
 
   getComponents() {
-    return new Set(
-      this.getComponentMap().values()
-    ).size;
+    return this.createModel().getComponents();
   }
 
   getDensity() {
-    const n = this.nodes.length;
-
-    if (n < 2) return 0;
-
-    return (
-      2 * this.edges.size /
-      (n * (n - 1))
-    );
+    return this.createModel().getDensity();
   }
 
   getStatistics() {
-    const degrees = this.getDegrees();
-
-    const isolated = [...degrees.values()]
-      .filter(degree => degree === 0)
-      .length;
-
-    return {
-      nodes: this.nodes.length,
-      edges: this.edges.size,
-      density: this.getDensity(),
-      components: this.getComponents(),
-      isolated,
-
-      averageDegree: this.nodes.length
-        ? 2 * this.edges.size / this.nodes.length
-        : 0,
-    };
+    return this.createModel().getStatistics();
   }
+
+
 
   getPositions() {
     const positions = new Map();
