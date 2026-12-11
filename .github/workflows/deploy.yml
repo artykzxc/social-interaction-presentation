@@ -36,9 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-            - name: Validate JavaScript modules
+      - name: Validate JavaScript modules
         run: |
-          find js -type f -name '*.js' -exec node --check {} \;
+          find js -type f -name '*.js' -exec node --check {} \+
 
       - name: Run automated tests
         run: npm test
